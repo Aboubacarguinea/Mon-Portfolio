@@ -116,3 +116,29 @@ function afficherHeure() {
 
 afficherHeure();
 setInterval(afficherHeure, 1000);
+
+
+const metiers = [
+    "Développement web",
+    "Intelligence artificielle",
+    "Informatique",
+    "Commerce international"
+];
+
+let indexMetier = 0;
+
+const texteMetier = document.getElementById("texte-metier");
+
+if (texteMetier) {
+    setInterval(() => {
+        indexMetier = (indexMetier + 1) % metiers.length;
+
+        texteMetier.style.opacity = "0";
+
+        setTimeout(() => {
+            texteMetier.textContent = metiers[indexMetier];
+            texteMetier.style.opacity = "1";
+        }, 500);
+
+    }, 2500);
+}
