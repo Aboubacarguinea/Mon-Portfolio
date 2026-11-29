@@ -584,3 +584,11 @@ nav a:hover {
     background: #0056b3;
     transform: translateY(-4px);
 }
+
+#horloge {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--heading);
+    margin: 15px 0;
+    text-align: center;
+}
