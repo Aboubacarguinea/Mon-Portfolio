@@ -90,3 +90,16 @@ boutonHaut.addEventListener("click", () => {
         behavior: "smooth"
     });
 });
+
+function afficherHeure() {
+    const horloge = document.getElementById("horloge");
+
+    if (horloge) {
+        const maintenant = new Date();
+
+        horloge.textContent = maintenant.toLocaleTimeString("fr-FR");
+    }
+}
+
+afficherHeure();
+setInterval(afficherHeure, 1000);
