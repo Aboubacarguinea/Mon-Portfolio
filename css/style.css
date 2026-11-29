@@ -484,3 +484,73 @@ body.mode-sombre .contact a[href^="mailto:"] {
     color: white;
     transform: scale(1.1);
 }
+
+.texte-anime {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.8;
+    max-width: 750px;
+    margin: 20px auto;
+    color: var(--text);
+    animation: apparitionTexte 2s ease-in-out;
+}
+
+@keyframes apparitionTexte {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    padding: 8px 15px;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    color: #007bff;
+    border-bottom: 2px solid #007bff;
+}
+
+@media (max-width: 768px) {
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+        text-align: center;
+    }
+
+    .texte-anime {
+        font-size: 16px;
+        padding: 0 15px;
+        text-align: center;
+    }
+
+    .project-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    section {
+        padding: 25px 15px;
+    }
+}
