@@ -73,3 +73,20 @@ sections.forEach((section) => {
     section.classList.add("apparition");
     observer.observe(section);
 });
+
+const boutonHaut = document.getElementById("haut-page");
+
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 300) {
+        boutonHaut.style.display = "block";
+    } else {
+        boutonHaut.style.display = "none";
+    }
+});
+
+boutonHaut.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
