@@ -41,7 +41,35 @@ document.addEventListener("DOMContentLoaded", function () {
                 localStorage.setItem("portfolio-theme", "light");
             }
 
+            
+const titre = document.querySelector(".hero h1");
+
+if (titre) {
+    titre.style.opacity = "0";
+
+    setTimeout(() => {
+        titre.style.transition = "opacity 1.5s ease";
+        titre.style.opacity = "1";
+    }, 300);
+}
+
         });
     }
 
+});
+
+
+const sections = document.querySelectorAll("section");
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+    });
+});
+
+sections.forEach((section) => {
+    section.classList.add("apparition");
+    observer.observe(section);
 });
