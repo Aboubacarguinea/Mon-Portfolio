@@ -427,3 +427,60 @@ body.mode-sombre .contact a[href^="mailto:"] {
     background: #2878a5 !important;
     color: #ffffff !important;
 }
+
+.apparition {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.apparition.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #007bff, #00c6ff);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.4);
+}
+
+.project-card {
+    background: var(--surface);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.skill {
+    display: inline-block;
+    padding: 12px 20px;
+    margin: 8px;
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 25px;
+    border: 1px solid #007bff;
+    transition: all 0.3s ease;
+}
+
+.skill:hover {
+    background: #007bff;
+    color: white;
+    transform: scale(1.1);
+}
