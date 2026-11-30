@@ -638,3 +638,21 @@ nav a:hover {
     transform: scale(1.10);
     box-shadow: 0 12px 30px rgba(0, 123, 255, 0.45);
 }
+
+
+/* Apparition progressive du texte */
+.texte-anime {
+    animation: apparition 1.5s ease-in-out;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
