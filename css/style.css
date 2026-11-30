@@ -774,3 +774,22 @@ nav a:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 18px rgba(0, 123, 255, 0.3);
 }
+
+/* Bannière professionnelle */
+.nom {
+    color: #007bff;
+    font-weight: bold;
+}
+
+.sous-titre {
+    font-size: 20px;
+    margin: 15px 0;
+    color: var(--heading);
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .sous-titre {
+        font-size: 17px;
+    }
+}
