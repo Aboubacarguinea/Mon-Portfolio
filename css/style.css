@@ -675,3 +675,30 @@ nav a:hover {
     transform: translateY(-4px);
     box-shadow: 0 8px 20px rgba(0, 123, 255, 0.35);
 }
+
+
+/* Cartes des compétences */
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px auto;
+}
+
+.skills span {
+    background: var(--surface);
+    color: var(--text);
+    padding: 15px 22px;
+    border-radius: 15px;
+    font-weight: bold;
+    border: 1px solid #007bff;
+    transition: all 0.3s ease;
+}
+
+.skills span:hover {
+    transform: translateY(-6px);
+    background: #007bff;
+    color: white;
+    box-shadow: 0 8px 18px rgba(0, 123, 255, 0.25);
+}
