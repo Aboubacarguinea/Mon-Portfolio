@@ -784,7 +784,7 @@ nav a:hover {
 .sous-titre {
     font-size: 20px;
     margin: 15px 0;
-    color: var(--heading);
+    color: var(--text);
     line-height: 1.5;
 }
 
