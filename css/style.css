@@ -742,3 +742,35 @@ nav a:hover {
     border-radius: 20px;
     font-size: 14px;
 }
+
+
+/* Section contact */
+.contact {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.contact-buttons a {
+    display: inline-block;
+    padding: 14px 22px;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.contact-buttons a:hover {
+    background: #0056b3;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 123, 255, 0.3);
+}
