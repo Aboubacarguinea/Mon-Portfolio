@@ -877,3 +877,14 @@ section h2::after {
     margin: 12px auto 0;
     border-radius: 5px;
 }
+
+button,
+.contact-buttons a {
+    transition: all 0.3s ease;
+}
+
+button:hover,
+.contact-buttons a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.3);
+}
