@@ -944,3 +944,16 @@ button:hover,
     transform: translateY(-4px);
     box-shadow: 0 8px 20px rgba(0, 123, 255, 0.3);
 }
+
+
+/* MENU FIXE EN HAUT */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    box-sizing: border-box;
+    backdrop-filter: blur(12px);
+}
+
