@@ -833,3 +833,29 @@ nav a:hover {
         padding: 8px 10px;
     }
 }
+
+
+
+/* Bouton retour en haut */
+#haut-page {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    display: none;
+    z-index: 1000;
+    transition: 0.3s ease;
+}
+
+#haut-page:hover {
+    background: #0056b3;
+    transform: translateY(-5px);
+}
