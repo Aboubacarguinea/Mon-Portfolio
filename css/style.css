@@ -859,3 +859,21 @@ nav a:hover {
     background: #0056b3;
     transform: translateY(-5px);
 }
+
+section h2 {
+    text-align: center;
+    color: var(--heading);
+    font-size: 28px;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+section h2::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 4px;
+    background: #007bff;
+    margin: 12px auto 0;
+    border-radius: 5px;
+}
