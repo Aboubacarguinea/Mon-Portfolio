@@ -74,22 +74,22 @@ sections.forEach((section) => {
     observer.observe(section);
 });
 
+
 const boutonHaut = document.getElementById("haut-page");
 
-window.addEventListener("scroll", () => {
-    if (window.scrollY > 300) {
-        boutonHaut.style.display = "block";
-    } else {
-        boutonHaut.style.display = "none";
-    }
-});
-
-boutonHaut.addEventListener("click", () => {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+if (boutonHaut) {
+    window.addEventListener("scroll", () => {
+        boutonHaut.style.display =
+            window.scrollY > 300 ? "block" : "none";
     });
-});
+
+    boutonHaut.addEventListener("click", () => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+}
 
 function afficherHeure() {
     const horloge = document.getElementById("horloge");
