@@ -627,3 +627,14 @@ nav a:hover {
     display: block;
     margin: 25px auto;
 }
+
+
+/* Animation de la photo professionnelle */
+.photo-profil {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.photo-profil:hover {
+    transform: scale(1.10);
+    box-shadow: 0 12px 30px rgba(0, 123, 255, 0.45);
+}
