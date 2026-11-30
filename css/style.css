@@ -702,3 +702,43 @@ nav a:hover {
     color: white;
     box-shadow: 0 8px 18px rgba(0, 123, 255, 0.25);
 }
+
+
+
+/* Cartes des projets */
+.project {
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 30px;
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 20px;
+    border: 1px solid rgba(0, 123, 255, 0.3);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.project:hover {
+    transform: translateY(-7px);
+}
+
+.project-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.project-tags span {
+    background: #007bff;
+    color: white;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+}
