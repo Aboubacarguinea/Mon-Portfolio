@@ -793,3 +793,43 @@ nav a:hover {
         font-size: 17px;
     }
 }
+
+
+/* Menu de navigation professionnel */
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 10px;
+    background: var(--surface);
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 15px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    background: #007bff;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* Adaptation aux téléphones */
+@media (max-width: 600px) {
+    nav {
+        gap: 6px;
+        padding: 12px 5px;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+}
