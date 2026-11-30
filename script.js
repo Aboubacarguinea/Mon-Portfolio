@@ -14,8 +14,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const darkMode = document.getElementById("darkMode");
 
     if (darkMode) {
-
-        // Récupérer le thème enregistré
         const themeEnregistre = localStorage.getItem("portfolio-theme");
 
         if (themeEnregistre === "dark") {
@@ -26,9 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
             darkMode.textContent = "🌙 Mode sombre";
         }
 
-        // Changer le thème au clic
         darkMode.addEventListener("click", function () {
-
             document.body.classList.toggle("mode-sombre");
 
             const sombre = document.body.classList.contains("mode-sombre");
@@ -40,105 +36,81 @@ document.addEventListener("DOMContentLoaded", function () {
                 darkMode.textContent = "🌙 Mode sombre";
                 localStorage.setItem("portfolio-theme", "light");
             }
-
-            
-const titre = document.querySelector(".hero h1");
-
-if (titre) {
-    titre.style.opacity = "0";
-
-    setTimeout(() => {
-        titre.style.transition = "opacity 1.5s ease";
-        titre.style.opacity = "1";
-    }, 300);
-}
-
         });
     }
 
-});
+    // ANIMATION DES SECTIONS
+    const sections = document.querySelectorAll("section");
 
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
 
-const sections = document.querySelectorAll("section");
+        sections.forEach((section) => {
+            section.classList.add("apparition");
+            observer.observe(section);
+        });
+    }
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
+    // BOUTON RETOUR EN HAUT
+    const boutonHaut = document.getElementById("haut-page");
+
+    if (boutonHaut) {
+        window.addEventListener("scroll", () => {
+            boutonHaut.style.display =
+                window.scrollY > 300 ? "block" : "none";
+        });
+
+        boutonHaut.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    }
+
+    // HORLOGE
+    function afficherHeure() {
+        const horloge = document.getElementById("horloge");
+
+        if (horloge) {
+            horloge.textContent =
+                new Date().toLocaleTimeString("fr-FR");
         }
-    });
-});
-
-sections.forEach((section) => {
-    section.classList.add("apparition");
-    observer.observe(section);
-});
-
-
-const boutonHaut = document.getElementById("haut-page");
-
-if (boutonHaut) {
-    window.addEventListener("scroll", () => {
-        boutonHaut.style.display =
-            window.scrollY > 300 ? "block" : "none";
-    });
-
-    boutonHaut.addEventListener("click", () => {
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-    });
-}
-
-function afficherHeure() {
-    const horloge = document.getElementById("horloge");
-
-    if (horloge) {
-        const maintenant = new Date();
-
-        horloge.textContent = maintenant.toLocaleTimeString("fr-FR");
     }
-}
 
-afficherHeure();
-setInterval(afficherHeure, 1000);
+    afficherHeure();
+    setInterval(afficherHeure, 1000);
 
-function afficherHeure() {
-    const horloge = document.getElementById("horloge");
+    // TEXTE DES MÉTIERS
+    const metiers = [
+        "Développement web",
+        "Intelligence artificielle",
+        "Informatique",
+        "Commerce international"
+    ];
 
-    if (horloge) {
-        const maintenant = new Date();
-        horloge.textContent =
-            maintenant.toLocaleTimeString("fr-FR");
+    let indexMetier = 0;
+    const texteMetier = document.getElementById("texte-metier");
+
+    if (texteMetier) {
+        setInterval(() => {
+            indexMetier = (indexMetier + 1) % metiers.length;
+
+            texteMetier.style.opacity = "0";
+
+            setTimeout(() => {
+                texteMetier.textContent = metiers[indexMetier];
+                texteMetier.style.opacity = "1";
+            }, 500);
+
+        }, 2500);
     }
-}
 
-afficherHeure();
-setInterval(afficherHeure, 1000);
-
-
-const metiers = [
-    "Développement web",
-    "Intelligence artificielle",
-    "Informatique",
-    "Commerce international"
-];
-
-let indexMetier = 0;
-
-const texteMetier = document.getElementById("texte-metier");
-
-if (texteMetier) {
-    setInterval(() => {
-        indexMetier = (indexMetier + 1) % metiers.length;
-
-        texteMetier.style.opacity = "0";
-
-        setTimeout(() => {
-            texteMetier.textContent = metiers[indexMetier];
-            texteMetier.style.opacity = "1";
-        }, 500);
-
-    }, 2500);
-}
+});
