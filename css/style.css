@@ -870,3 +870,101 @@ footer {
         padding: 5px 7px;
     }
 }
+
+
+/* ===== SECTION MES PROJETS ===== */
+
+.projets {
+    padding: 50px 6%;
+    text-align: center;
+}
+
+.projets h2 {
+    color: var(--heading);
+    margin-bottom: 15px;
+}
+
+.projets-intro {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    line-height: 1.7;
+}
+
+.project {
+    max-width: 750px;
+    margin: 25px auto;
+    padding: 25px;
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(23, 105, 224, 0.15);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.project:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 105, 224, 0.15);
+}
+
+.project-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.project h3 {
+    color: var(--heading);
+    margin-bottom: 12px;
+}
+
+.project h4 {
+    margin-bottom: 12px;
+    color: var(--primary);
+}
+
+.project p {
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.project-tags {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.project-tags span {
+    background: rgba(23, 105, 224, 0.10);
+    color: var(--primary);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.project-status {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+@media screen and (max-width: 600px) {
+    .projets {
+        padding: 30px 4%;
+    }
+
+    .project {
+        padding: 18px;
+        margin: 18px auto;
+    }
+
+    .project-icon {
+        font-size: 34px;
+    }
+
+    .project-tags span {
+        font-size: 12px;
+    }
+}
