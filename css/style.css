@@ -1039,6 +1039,57 @@ footer {
     box-shadow: 0 10px 25px rgba(23, 105, 224, 0.2);
 }
 
+   
+/* ANIMATION DES OUTILS */
+
+@keyframes apparitionOutils {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.outil-item {
+    animation: apparitionOutils 0.8s ease both;
+}
+
+.outil-item:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.outil-item:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.outil-item:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.outil-item:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+.outil-item:nth-child(6) {
+    animation-delay: 0.5s;
+}
+
+.outil-item:nth-child(7) {
+    animation-delay: 0.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .outil-item {
+        animation: none;
+        transition: none;
+    }
+}
+
+
     #parcours p {
         text-align: left;
         font-size: 14px;
