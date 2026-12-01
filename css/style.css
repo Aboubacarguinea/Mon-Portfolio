@@ -1030,56 +1030,76 @@ nav {
 }
 
 
-/* COMPETENCES TECHNIQUES */
+/* ==================================
+   COMPETENCES TECHNIQUES
+================================== */
 
 #competences .skill-progress {
-    margin: 25px auto;
+    width: 100%;
     max-width: 700px;
+    margin: 30px auto;
 }
 
-.skill-info {
+#competences .skill-info {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     color: var(--text);
     font-weight: bold;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
-.progress-bar {
+#competences .progress-bar {
+    display: block;
     width: 100%;
-    height: 13px;
+    height: 16px;
     background: #dce4ef;
     border-radius: 20px;
     overflow: hidden;
 }
 
-.progress {
+#competences .progress {
+    display: block;
     height: 100%;
-    background: linear-gradient(90deg, #1769e0, #00bcd4);
     border-radius: 20px;
+    background: linear-gradient(90deg, #1769e0, #00bcd4);
+    transform: scaleX(0);
+    transform-origin: left;
     animation: progression 1.5s ease forwards;
 }
 
-.progress.html {
+#competences .progress.html {
     width: 85%;
 }
 
-.progress.css {
+#competences .progress.css {
     width: 80%;
 }
 
-.progress.javascript {
+#competences .progress.javascript {
     width: 70%;
 }
 
 @keyframes progression {
-    from {
-        transform: scaleX(0);
-        transform-origin: left;
-    }
     to {
         transform: scaleX(1);
-        transform-origin: left;
     }
 }
 
+/* MODE SOMBRE */
+
+body.mode-sombre #competences .progress-bar {
+    background: #3a4655;
+}
+
+/* TELEPHONE */
+
+@media (max-width: 600px) {
+    #competences .skill-progress {
+        width: 95%;
+    }
+
+    #competences .progress-bar {
+        height: 13px;
+    }
+}
