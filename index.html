@@ -6,7 +6,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Portfolio professionnel d'Aboubacar Camara, étudiant passionné par l'informatique et le commerce international.">
+    <meta name="description"
+        content="Portfolio professionnel d'Aboubacar Camara, étudiant passionné par l'informatique, l'intelligence artificielle et le commerce international.">
+
+    <meta name="author" content="Aboubacar Camara">
 
     <title>Portfolio | Aboubacar Camara</title>
 
@@ -16,9 +19,13 @@
 
 <body>
 
+<!-- BOUTON RETOUR EN HAUT -->
+
 <button id="haut-page" title="Retour en haut" type="button">
     ↑
 </button>
+
+<!-- EN-TÊTE -->
 
 <header>
 
@@ -29,19 +36,19 @@
     </button>
 
     <nav>
-    <a href="#accueil">Accueil</a>
-    <a href="#apropos">À propos</a>
-    <a href="#compétences">Compétences</a>
-    <a href="#outils">Outils</a>
-    <a href="#ia">Intelligence artificielle</a>
-    <a href="#objectifs">Objectifs professionnels</a>
-    <a href="#projets">Projets</a>
-    <a href="#parcours">Parcours</a>
-    <a href="#formation">Formation</a>
-    <a href="#langues">Langues</a>
-    <a href="#distinctions">Distinctions</a>
-    <a href="#contact">Contact</a>
-</nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#apropos">À propos</a>
+        <a href="#competences">Compétences</a>
+        <a href="#outils">Outils</a>
+        <a href="#ia">Intelligence artificielle</a>
+        <a href="#objectifs">Objectifs professionnels</a>
+        <a href="#projets">Projets</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#formation">Formation</a>
+        <a href="#langues">Langues</a>
+        <a href="#distinctions">Distinctions</a>
+        <a href="#contact">Contact</a>
+    </nav>
 
 </header>
 
@@ -57,12 +64,14 @@
         </h1>
 
         <h2 class="sous-titre">
-            Profil polyvalent – ​​Informatique et commerce international
+            Profil polyvalent – Informatique et commerce international
         </h2>
 
-        <img src="photo-aboubacar.jpg"
-             alt="Photo professionnelle d'Aboubacar"
-             class="photo-profil">
+        <img
+            src="photo-aboubacar.jpg"
+            alt="Photo professionnelle d'Aboubacar Camara"
+            class="photo-profil"
+        >
 
         <div id="horloge"></div>
 
@@ -79,26 +88,27 @@
             apprendre, pratiquer et participer à des projets innovants.
         </p>
 
-<!-- BOUTON DÉCOUVRIR MON PROFIL -->
-<a href="#apropos" class="btn">
-    Découvrir mon profil
-</a>
+        <!-- BOUTONS DU PROFIL -->
 
-<!-- TÉLÉCHARGER CV FRANÇAIS -->
-<a href="cv-aboubacar-fr.pdf"
-   class="btn"
-   download>
-    📄 Télécharger mon CV Français
-</a>
+        <div class="hero-buttons">
 
-<!-- TÉLÉCHARGER CV ANGLAIS -->
-<a href="cv-aboubacar-en.pdf"
-   class="btn"
-   download>
-    📄 Télécharger mon CV Anglais
-</a>
+            <a href="#apropos" class="btn">
+                Découvrir mon profil
+            </a>
 
-    
+            <a href="cv-aboubacar-fr.pdf"
+               class="btn"
+               download>
+                📄 Télécharger mon CV Français
+            </a>
+
+            <a href="cv-aboubacar-en.pdf"
+               class="btn"
+               download>
+                📄 Télécharger mon CV Anglais
+            </a>
+
+        </div>
 
         <div class="javascript-buttons">
             <button id="saluer" type="button">
@@ -125,369 +135,294 @@
 
     </section>
 
-    
 
-<!-- MES COMPÉTENCES TECHNIQUES -->
+    <!-- COMPÉTENCES TECHNIQUES -->
 
-<section id="niveaux" class="niveaux">
+    <section id="competences" class="niveaux">
 
-    <h2>Mes compétences techniques</h2>
+        <h2>Mes compétences techniques</h2>
 
-    <div class="compétence">
-        <div class="competence-info">
+        <p>
+            Voici une présentation de mes compétences
+            actuelles en développement informatique.
+        </p>
+
+        <div class="compétence">
+
+            <div class="competence-info">
+                <span>💻 HTML5</span>
+                <span>Débutant</span>
+            </div>
+
+            <div class="barre">
+                <div class="progression html"></div>
+            </div>
+
+        </div>
+
+        <div class="compétence">
+
+            <div class="competence-info">
+                <span>🎨 CSS3</span>
+                <span>Débutant</span>
+            </div>
+
+            <div class="barre">
+                <div class="progression css"></div>
+            </div>
+
+        </div>
+
+        <div class="compétence">
+
+            <div class="competence-info">
+                <span>⚙️ JavaScript</span>
+                <span>En apprentissage</span>
+            </div>
+
+            <div class="barre">
+                <div class="progression javascript"></div>
+            </div>
+
+        </div>
+
+        <div class="compétence">
+
+            <div class="competence-info">
+                <span>🐙 GitHub</span>
+                <span>Débutant</span>
+            </div>
+
+            <div class="barre">
+                <div class="progression github"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTELLIGENCE ARTIFICIELLE -->
+
+    <section id="ia">
+
+        <h2>Mon intérêt pour l'intelligence artificielle</h2>
+
+        <p>
+            Je m'intéresse particulièrement à l'intelligence artificielle
+            et à ses applications dans le monde professionnel.
+            Mon objectif est d'apprendre à utiliser et à développer
+            des solutions intelligentes pour résoudre des problèmes réels.
+        </p>
+
+        <div id="domaines" class="outils">
+
+            <h3>Mes domaines d'intérêt</h3>
+
+            <p>
+                Les domaines technologiques que je souhaite
+                approfondir dans mon parcours professionnel.
+            </p>
+
+            <div class="skills">
+                <span>🤖 Découverte de l'IA</span>
+                <span>💻 Programmation</span>
+                <span>🧠 Apprentissage automatique</span>
+                <span>🌐 Technologies numériques</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OUTILS INFORMATIQUES -->
+
+    <section id="outils" class="outils">
+
+        <h2>Mes outils informatiques et technologies</h2>
+
+        <p>
+            J'utilise différents outils et technologies pour apprendre,
+            développer mes compétences en informatique et réaliser
+            des projets numériques. Je m'intéresse particulièrement
+            au développement web et à l'intelligence artificielle.
+        </p>
+
+        <div class="skills">
+
+            <span>🐙 GitHub</span>
             <span>💻 HTML5</span>
-            <span>Débutant</span>
-        </div>
-    </div>
-
-    <div class="compétence">
-        <div class="competence-info">
             <span>🎨 CSS3</span>
-            <span>Débutant</span>
-        </div>
-    </div>
-
-    <div class="compétence">
-        <div class="competence-info">
             <span>⚙️ JavaScript</span>
-            <span>En apprentissage</span>
+            <span>🤖 ChatGPT et IA</span>
+            <span>📝 Visual Studio Code</span>
+            <span>🌐 Google Chrome</span>
+
         </div>
-    </div>
 
-</section>
-
-<!-- INTELLIGENCE ARTIFICIELLE -->
-
-<section id="ia">
-
-    <h2>Mon intérêt pour l'intelligence artificielle</h2>
-
-    <p>
-        Je m'intéresse particulièrement à l'intelligence artificielle
-        et à ses applications dans le monde professionnel.
-        Mon objectif est d'apprendre à utiliser et à développer
-        des solutions intelligentes pour résoudre des problèmes réels.
-    </p>
-
-<section id="domaines" class="outils">
-
-    <h2>Mes domaines d'intérêt</h2>
-
-    <p>
-        Les domaines technologiques que je souhaite
-        approfondir dans mon parcours professionnel.
-    </p>
-
-    <div class="skills">
-        <span>🤖 Découverte de l'IA</span>
-        <span>💻 Programmation</span>
-        <span>🧠 Apprentissage automatique</span>
-        <span>🌐 Technologies numériques</span>
-    </div>
-
-</section>
+    </section>
 
 
+    <!-- OBJECTIFS PROFESSIONNELS -->
 
-html
+    <section id="objectifs" class="outils">
 
-html
-<!-- MES OUTILS INFORMATIQUES -->
+        <h2>Mes objectifs professionnels</h2>
 
-<section id="outils" class="outils">
+        <p>
+            Mon ambition est de devenir un développeur professionnel,
+            de renforcer mes compétences en informatique et de participer
+            à des projets innovants dans le domaine du numérique
+            et de l'intelligence artificielle.
+        </p>
 
-    <h2>Mes outils informatiques et technologies</h2>
+        <div class="skills">
 
-    <p>
-        J'utilise différents outils et technologies pour apprendre,
-        développer mes compétences en informatique et réaliser
-        des projets numériques. Je m'intéresse particulièrement
-        au développement web et à l'intelligence artificielle.
-    </p>
+            <span>🎯 Devenir développeur professionnel</span>
+            <span>🤖 Développer mes compétences en IA</span>
+            <span>💻 Maîtriser les technologies de programmation</span>
+            <span>🇨🇳 Réaliser un stage professionnel en Chine</span>
 
-    <div class="skills">
-
-        <span>🐙 GitHub</span>
-
-        <span>💻 HTML5</span>
-
-        <span>🎨 CSS3</span>
-
-        <span>⚙️ JavaScript</span>
-
-        <span>🤖 ChatGPT et IA</span>
-
-        <span>📝 Visual Studio Code</span>
-
-        <span>🌐 Google Chrome</span>
-
-    </div>
-
-</section>
-
-    
-<!-- MES COMPÉTENCES TECHNIQUES -->
-
-<section id="niveaux" class="niveaux">
-
-    <h2>Mes niveaux de compétences techniques</h2>
-
-    <p>
-        Voici une présentation de mes compétences
-        actuels en développement informatique.
-    </p>
-
-    <div class="compétence">
-        <div class="competence-info">
-            <span>HTML5</span>
-            <span>Débutant</span>
         </div>
-        <div class="barre">
-            <div class="progression html"></div>
-        </div>
-    </div>
 
-    <div class="compétence">
-        <div class="competence-info">
-            <span>CSS3</span>
-            <span>Débutant</span>
-        </div>
-        <div class="barre">
-            <div class="progression css"></div>
-        </div>
-    </div>
-
-    <div class="compétence">
-        <div class="competence-info">
-            <span>JavaScript</span>
-            <span>Débutant</span>
-        </div>
-        <div class="barre">
-            <div class="progression javascript"></div>
-        </div>
-    </div>
-
-    <div class="compétence">
-        <div class="competence-info">
-            <span>GitHub</span>
-            <span>Débutant</span>
-        </div>
-        <div class="barre">
-            <div class="progression github"></div>
-        </div>
-    </div>
-
-</section>
-
-<!-- MES OBJECTIFS PROFESSIONNELS -->
-
-<section id="objectifs" class="outils">
-
-    <h2>Mes objectifs professionnels</h2>
-
-    <p>
-        Mon ambition est de devenir un développeur professionnel,
-        de renforcer mes compétences en informatique et de participer
-        à des projets innovants dans le domaine du numérique
-        et de l'intelligence artificielle.
-    </p>
-
-    <div class="skills">
-
-        <span>🎯 Devenir développeur professionnel</span>
-
-        <span>🤖 Développer mes compétences en IA</span>
-
-        <span>💻 Maîtriser les technologies de programmation</span>
-
-        <span>🇨🇳 Réaliser un stage professionnel en Chine</span>
-
-    </div>
-
-</section>
+    </section>
 
 
+    <!-- PROJETS ET RÉALISATIONS -->
 
-<!-- MES PROJETS -->
+    <section id="projets" class="projets">
 
-<section id="projets" class="projets">
+        <h2>Mes projets et réalisations</h2>
 
-    <h2>Mes projets et réalisations</h2>
+        <p class="projets-intro">
+            Découvrez mes projets qui illustrent mon parcours
+            d'apprentissage, ma créativité et mon intérêt pour
+            le développement informatique, l'intelligence
+            artificielle et les échanges entre la Chine et la Guinée.
+        </p>
 
-    <p class="projets-intro">
-        Découvrez mes projets qui illustrent mon parcours
-        d'apprentissage, ma créativité et mon intérêt pour
-        le développement informatique, l'intelligence
-        artificiel et les échanges entre la Chine et la Guinée.
-    </p>
+        <div class="projets-container">
 
-    <div class="projets-container">
+            <!-- PROJET 1 -->
 
-        <!-- PROJET 1 -->
-        <div class="projet-card">
+            <div class="projet-card">
 
-            <div class="projet-icon">💻</div>
+                <div class="projet-icon">💻</div>
 
-            <h3>Mon portfolio professionnel</h3>
+                <h3>Mon portfolio professionnel</h3>
 
-            <p>
-                Conception et développement de mon site web personnel
-                pour présenter mon profil, mes compétences,
-                mes réalisations et mes objectifs professionnels.
-            </p>
+                <p>
+                    Conception et développement de mon site web personnel
+                    pour présenter mon profil, mes compétences,
+                    mes réalisations et mes objectifs professionnels.
+                </p>
 
-            <div class="projet-technologies">
-                <span>HTML5</span>
-                <span>CSS3</span>
-                <span>JavaScript</span>
-                <span>GitHub</span>
+                <div class="projet-technologies">
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                    <span>GitHub</span>
+                </div>
+
+                <a href="https://aboubacarguinea.github.io/Mon-Portfolio/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn">
+                    Voir mon portfolio
+                </a>
+
+            </div>
+
+
+            <!-- PROJET 2 -->
+
+            <div class="projet-card">
+
+                <div class="projet-icon">🐼</div>
+
+                <h3>
+                    一只熊猫香囊，连接中国和几内亚
+                </h3>
+
+                <h4>
+                    Un sachet parfumé panda,
+                    un lien entre la Chine et la Guinée
+                </h4>
+
+                <p>
+                    Projet culturel mettant en valeur les échanges
+                    entre les cultures chinoise et guinéenne à travers
+                    un produit artisanal symbolique.
+                </p>
+
+                <div class="projet-technologies">
+                    <span>Culture</span>
+                    <span>Créativité</span>
+                    <span>Coopération internationale</span>
+                </div>
+
+                <p class="projet-resultat">
+                    🥉 Médaille de bronze
+                </p>
+
+            </div>
+
+
+            <!-- PROJET 3 -->
+
+            <div class="projet-card">
+
+                <div class="projet-icon">🤖</div>
+
+                <h3>
+                    Apprentissage de l'intelligence artificielle
+                </h3>
+
+                <p>
+                    Découverte des outils d'intelligence artificielle
+                    et exploration de leurs applications dans
+                    le développement informatique et les technologies numériques.
+                </p>
+
+                <div class="projet-technologies">
+                    <span>Intelligence artificielle</span>
+                    <span>ChatGPT</span>
+                    <span>Apprentissage numérique</span>
+                </div>
+
+                <p class="project-status">
+                    En cours d'apprentissage
+                </p>
+
+            </div>
+
+
+            <!-- PROJET 4 -->
+
+            <div class="projet-card">
+
+                <div class="projet-icon">🌐</div>
+
+                <h3>Commerce numérique Chine–Guinée</h3>
+
+                <p>
+                    Exploration des opportunités du commerce électronique
+                    et des échanges commerciaux entre la Chine et la Guinée
+                    grâce aux plateformes numériques.
+                </p>
+
+                <div class="projet-technologies">
+                    <span>Commerce international</span>
+                    <span>Commerce électronique</span>
+                    <span>Chine–Guinée</span>
+                </div>
+
             </div>
 
         </div>
 
-        <!-- PROJET 2 -->
-        <div class="projet-card">
-
-            <div class="projet-icon">🐼</div>
-
-            <h3>Un sachet parfumé Panda : un lien entre la Chine et la Guinée</h3>
-
-            <p>
-                Projet culturel mettant en valeur les échanges
-                entre les cultures chinoise et guinéenne à travers
-                un produit artisanal symbolique.
-            </p>
-
-            <div class="projet-technologies">
-                <span>Culture</span>
-                <span>Créativité</span>
-                <span>Coopération internationale</span>
-            </div>
-
-            <p class="projet-resultat">
-                🏅 Médaille de bronze
-            </p>
-
-        </div>
-
-        <!-- PROJET 3 -->
-        <div class="projet-card">
-
-            <div class="projet-icon">🤖</div>
-
-            <h3>Apprentissage de l'intelligence artificielle</h3>
-
-            <p>
-                Découverte des outils d'intelligence artificielle
-                et exploration de leurs applications dans
-                le développement informatique et les technologies numériques.
-            </p>
-
-            <div class="projet-technologies">
-                <span>Intelligence artificielle</span>
-                <span>ChatGPT</span>
-                <span>Apprentissage numérique</span>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-    <!-- PROJET 1 -->
-    <div class="project">
-        <div class="project-icon">💻</div>
-        <h3>Mon portefeuille personnel</h3>
-        <p>
-            Conception et développement de mon site web personnel
-            avec HTML, CSS et JavaScript. Publication en ligne
-            grâce à GitHub Pages.
-        </p>
-
-        <div class="project-tags">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-            <span>GitHub</span>
-        </div>
-
-        <a href="https://aboubacarguinea.github.io/Mon-Portfolio/"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="btn">
-            Voir mon portfolio
-        </a>
-    </div>
-
-    <!-- PROJET 2 -->
-    <div class="project">
-        <div class="project-icon">🤖</div>
-        <h3>Apprentissage de l'intelligence artificielle</h3>
-        <p>
-            Découverte des technologies d'intelligence artificielle,
-            apprentissage de la programmation et de l'exploration
-            des applications de l'IA dans le monde professionnel.
-        </p>
-
-        <div class="project-tags">
-            <span>Intelligence artificielle</span>
-            <span>Programmation</span>
-            <span>Technologies numériques</span>
-        </div>
-
-        <p class="project-status">En cours d'apprentissage</p>
-    </div>
-
-    <!-- PROJET 3 -->
-    <div class="project">
-        <div class="project-icon">🌐</div>
-        <h3>Commerce numérique Chine–Guinée</h3>
-        <p>
-            Exploration des opportunités du commerce électronique
-            et des échanges commerciaux entre la Chine et la Guinée
-            grâce aux plateformes numériques.
-        </p>
-
-        <div class="project-tags">
-            <span>Commerce international</span>
-            <span>Commerce électronique</span>
-            <span>Chine–Guinée</span>
-        </div>
-    </div>
-
-    <!-- PROJET 4 -->
-    <div class="project">
-        <div class="project-icon">🐼</div>
-        <h3>一只熊猫香囊，连接中国和几内亚</h3>
-
-        <h4>
-            Un sachet parfumé panda,
-            un lien entre la Chine et la Guinée
-        </h4>
-
-        <p>
-            Participation à un projet culturel sino-guinéen
-            valoriser les échanges culturels entre la Chine
-            et la Guinée à travers un sachet parfumé en forme de panda.
-        </p>
-
-        <p>
-            Participation à une compétition et obtention
-            d'une médaille de bronze.
-        </p>
-
-        <div class="project-tags">
-            <span>Culture chinoise</span>
-            <span>Culture guinéenne</span>
-            <span>Innovation</span>
-            <span>🥉Médaille de bronze</span>
-        </div>
-    </div>
-
-</section>
+    </section>
 
 
     <!-- DISTINCTIONS -->
@@ -511,7 +446,7 @@ html
 
             <p>
                 <strong>Établissement :</strong>
-                École professionnelle de technologie des machines et des appareils électriques de Guangzhou
+                常州机电职业技术学院
             </p>
 
             <p>
@@ -524,37 +459,52 @@ html
 
         </div>
 
+        <div class="project">
+
+            <div class="project-icon">🥉</div>
+
+            <h3>Médaille de bronze</h3>
+
+            <p>
+                Participation au projet culturel
+                一只熊猫香囊，连接中国和几内亚,
+                mettant en valeur les échanges culturels
+                entre la Chine et la Guinée.
+            </p>
+
+        </div>
+
     </section>
 
 
     <!-- PARCOURS -->
 
-  
-<section id="parcours">
+    <section id="parcours">
 
-    <h2>Mon parcours et mes objectifs professionnels</h2>
+        <h2>Mon parcours et mes objectifs professionnels</h2>
 
-    <p>
-        Originaire de Guinée, je poursuis actuellement
-        mon parcours académique en Chine, où je développe
-        progressivement mes connaissances et mes compétences.
-    </p>
+        <p>
+            Originaire de Guinée, je poursuis actuellement
+            mon parcours académique en Chine, où je développe
+            progressivement mes connaissances et mes compétences.
+        </p>
 
-    <p>
-        Je m'intéresse particulièrement à l'informatique,
-        au développement web, à l'intelligence artificielle,
-        au commerce électronique et aux technologies numériques.
-    </p>
+        <p>
+            Je m'intéresse particulièrement à l'informatique,
+            au développement web, à l'intelligence artificielle,
+            au commerce électronique et aux technologies numériques.
+        </p>
 
-    <p>
-        Mon ambition est de devenir un professionnel
-        compétent dans le domaine du numérique, de participer
-        à des projets innovants et de contribuer au
-        développement des échanges technologiques et
-        commerciales entre la Chine et l'Afrique.
-    </p>
+        <p>
+            Mon ambition est de devenir un professionnel
+            compétent dans le domaine du numérique, de participer
+            à des projets innovants et de contribuer au
+            développement des échanges technologiques et
+            commerciaux entre la Chine et l'Afrique.
+        </p>
 
-</section>
+    </section>
+
 
     <!-- FORMATION -->
 
@@ -567,7 +517,8 @@ html
             <h3>🎓 Formation académique</h3>
 
             <p>
-                Je poursuis mes études en Chine.
+                Je poursuis mes études en Chine à
+                常州机电职业技术学院.
                 Je développe mes connaissances en langue chinoise,
                 en informatique et dans le domaine du numérique.
             </p>
@@ -598,96 +549,98 @@ html
         <h2>Mes langues</h2>
 
         <div class="skills">
-            <span>Français</span>
-            <span>Arabe</span>
-            <span>Chinois</span>
-            <span>Anglais</span>
+
+            <span>🇫🇷 Français</span>
+            <span>🇬🇳 Langue(s) nationale(s) de Guinée</span>
+            <span>🇨🇳 Chinois</span>
+            <span>🌍 Anglais</span>
+            <span>🌙 Arabe</span>
+
         </div>
 
     </section>
 
 
-<!-- MINI QUIZ INTELLIGENCE ARTIFICIELLE -->
+    <!-- QUIZ INTELLIGENCE ARTIFICIELLE -->
 
-<section id="quiz-ia" class="outils">
+    <section id="quiz-ia" class="outils">
 
-    <h2>🤖 Découvrir l'intelligence artificielle</h2>
+        <h2>🤖 Découvrir l'intelligence artificielle</h2>
 
-    <p>
-        Testez vos connaissances sur l'intelligence artificielle
-        avec ce petit quiz interactif.
-    </p>
+        <p>
+            Testez vos connaissances sur l'intelligence artificielle
+            avec ce petit quiz interactif.
+        </p>
 
-    <div id="quiz-container">
+        <div id="quiz-container">
 
-        <h3 id="question">Question 1 : Que signifie IA ?</h3>
+            <h3 id="question">
+                Question 1 : Que signifie IA ?
+            </h3>
 
-        <div id="reponses">
-            <button class="reponse" data-correct="false">
-                Internet automatique
+            <div id="reponses">
+
+                <button class="reponse" data-correct="false">
+                    Internet automatique
+                </button>
+
+                <button class="reponse" data-correct="true">
+                    Intelligence artificielle
+                </button>
+
+                <button class="reponse" data-correct="false">
+                    Informatique avancée
+                </button>
+
+            </div>
+
+            <p id="resultat-quiz"></p>
+
+            <button id="question-suivante" type="button" hidden>
+                Question suivante
             </button>
 
-            <button class="reponse" data-correct="true">
-                Intelligence artificielle
-            </button>
-
-            <button class="reponse" data-correct="false">
-                Informatique avancée
-            </button>
         </div>
 
-        <p id="resultat-quiz"></p>
-
-        <button id="question-suivante" hidden>
-            Question suivante
-        </button>
-
-    </div>
-
-</section>
+    </section>
 
 
-    
-<
-<!-- CONTACT -->
+    <!-- CONTACT -->
 
-<section id="contact" class="contact">
+    <section id="contact" class="contact">
 
-    <h2>Contactez-moi</h2>
+        <h2>Contactez-moi</h2>
 
-    <p>
-        Vous souhaitez collaborer avec moi, discuter d'un projet
-        ou me proposez une opportunité professionnelle ?
-        N'hésitez pas à me contacter.
-        Je serai ravi d'échanger avec vous !
-    </p>
+        <p>
+            Vous souhaitez collaborer avec moi, discuter d'un projet
+            ou me proposer une opportunité professionnelle ?
+            N'hésitez pas à me contacter.
+            Je serai ravi d'échanger avec vous !
+        </p>
 
-    <div class="contact-buttons">
+        <div class="contact-buttons">
 
-        <a href="mailto:ac2855153@gmail.com?subject=Contact%20professionnel">
-            📧 M'envoyer un e-mail
-        </a>
+            <a href="mailto:ac2855153@gmail.com?subject=Contact%20professionnel">
+                📧 M'envoyer un e-mail
+            </a>
 
-        <a href="https://wa.me/224622115636"
-           target="_blank"
-           rel="noopener noreferrer">
-            💬 WhatsApp Guinée
-        </a>
+            <a href="https://wa.me/224622115636"
+               target="_blank"
+               rel="noopener noreferrer">
+                💬 WhatsApp Guinée
+            </a>
 
-        <a href="https://wa.me/8613032510590"
-           target="_blank"
-           rel="noopener noreferrer">
-            💬 WhatsApp Chine
-        </a>
+            <a href="https://wa.me/8613032510590"
+               target="_blank"
+               rel="noopener noreferrer">
+                💬 WhatsApp Chine
+            </a>
 
-    </div>
+        </div>
 
-</section>
+    </section>
 
 </main>
-</body>
-</html>
-
 
 
 <!-- PIED DE PAGE -->
@@ -707,7 +660,7 @@ html
 
     <div class="footer-social">
 
-        <a href="https://github.com/"
+        <a href="https://github.com/Aboubacarguinea"
            target="_blank"
            rel="noopener noreferrer">
             GitHub
