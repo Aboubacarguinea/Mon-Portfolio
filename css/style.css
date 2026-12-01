@@ -680,8 +680,15 @@ footer {
     margin-top: 40px;
 }
 
-/* 14. ADAPTATION AUX Ã‰CRANS */
+
+/* 14. ADAPTATION AUX ÉCRANS */
+
 @media (max-width: 768px) {
+
+/* 14. ADAPTATION AUX ÉCRANS */
+
+@media (max-width: 768px) {
+
     header {
         flex-direction: column;
         text-align: center;
@@ -755,7 +762,10 @@ footer {
     }
 }
 
+/* PETITS ÉCRANS */
+
 @media (max-width: 600px) {
+
     nav {
         gap: 6px;
         padding: 12px 5px;
@@ -771,7 +781,10 @@ footer {
     }
 }
 
+/* TRÈS PETITS ÉCRANS */
+
 @media (max-width: 400px) {
+
     .hero h1 {
         font-size: 26px;
     }
