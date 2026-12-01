@@ -1109,3 +1109,19 @@ button, .btn {
         font-size: 17px;
     }
 }
+
+
+.cv-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.cv-buttons .btn {
+    font-size: 17px;
+    padding: 14px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+}
