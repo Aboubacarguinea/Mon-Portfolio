@@ -1,9 +1,13 @@
+
 /* =====================================================
-   PORTFOLIO PROFESSIONNEL â€” ABOUBACAR CAMARA
-   Version organisÃ©e : rÃ¨gles regroupÃ©es, doublons supprimÃ©s
+   PORTFOLIO PROFESSIONNEL
+   ABOUBACAR CAMARA
+   Version corrigée et responsive
    ===================================================== */
 
+
 /* 1. BASE ET COULEURS */
+
 * {
     margin: 0;
     padding: 0;
@@ -23,16 +27,19 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 120px;
 }
 
 body {
     background: var(--background);
     color: var(--text);
     line-height: 1.7;
-    transition: background 0.3s, color 0.3s;
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
+
 /* 2. MODE SOMBRE */
+
 body.mode-sombre {
     --background: #121212;
     --surface: #1e1e1e;
@@ -43,7 +50,7 @@ body.mode-sombre {
 
 body.mode-sombre header,
 body.mode-sombre section,
-body.mode-sombre .contact {
+body.mode-sombre .outils {
     background: var(--surface);
     color: var(--text);
 }
@@ -53,6 +60,10 @@ body.mode-sombre h3,
 body.mode-sombre section p,
 body.mode-sombre .contact p {
     color: var(--text);
+}
+
+body.mode-sombre section h2 {
+    color: var(--heading);
 }
 
 body.mode-sombre nav a {
@@ -65,7 +76,29 @@ body.mode-sombre .logo {
 
 body.mode-sombre .skills span,
 body.mode-sombre .skill-card,
+body.mode-sombre .skill,
 body.mode-sombre .project-tag {
+    background: #293d58;
+    color: #ffffff;
+}
+
+body.mode-sombre .project,
+body.mode-sombre .project-card,
+body.mode-sombre .projet-card,
+body.mode-sombre .outil-item {
+    background: #1e1e1e;
+    color: #eeeeee;
+}
+
+body.mode-sombre .project h3,
+body.mode-sombre .project-card h3,
+body.mode-sombre .projet-card h3,
+body.mode-sombre .outil-item h3 {
+    color: #90bfff;
+}
+
+body.mode-sombre .project-tags span,
+body.mode-sombre .projet-technologies span {
     background: #293d58;
     color: #ffffff;
 }
@@ -80,15 +113,17 @@ body.mode-sombre .contact a[href^="mailto:"] {
     color: #ffffff;
 }
 
-/* 3. EN-TÃŠTE ET NAVIGATION */
+
+/* 3. EN-TÊTE ET NAVIGATION */
+
 header {
     background: var(--surface);
-    padding: 10px 6%;
+    padding: 12px 6%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
     box-shadow: var(--shadow);
     position: sticky;
     top: 0;
@@ -101,7 +136,6 @@ header {
     color: var(--primary);
 }
 
-
 nav {
     display: flex;
     justify-content: center;
@@ -109,11 +143,6 @@ nav {
     flex-wrap: wrap;
     gap: 6px;
     padding: 5px;
-    background: transparent;
-    box-shadow: none;
-    width: auto;
-    position: static;
-    backdrop-filter: none;
 }
 
 nav a {
@@ -121,7 +150,7 @@ nav a {
     text-decoration: none;
     font-weight: 600;
     font-size: 13px;
-    padding: 6px 8px;
+    padding: 7px 9px;
     border-radius: 8px;
     transition: all 0.3s ease;
     white-space: nowrap;
@@ -129,29 +158,36 @@ nav a {
 
 nav a:hover {
     color: #ffffff;
-    background: #2563eb;
-    transform: translateY(-3px);
+    background: var(--primary);
+    transform: translateY(-2px);
 }
 
-button:hover,
-.contact-buttons a:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.3);
+button {
+    cursor: pointer;
+    border: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
 }
 
 #darkMode {
     background: var(--primary);
     color: #ffffff;
+    padding: 10px 15px;
+    border-radius: 20px;
 }
 
 #darkMode:hover {
     background: var(--secondary);
+    transform: translateY(-2px);
 }
+
+
+/* 4. BOUTONS GÉNÉRAUX */
 
 .btn {
     display: inline-block;
     padding: 12px 25px;
-    margin: 10px;
+    margin: 8px;
     background: linear-gradient(135deg, #007bff, #0056b3);
     color: #ffffff;
     text-decoration: none;
@@ -161,11 +197,13 @@ button:hover,
 }
 
 .btn:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.3);
 }
 
+
 /* 5. SECTION D'ACCUEIL */
+
 .hero {
     min-height: 75vh;
     padding: 70px 8%;
@@ -182,14 +220,14 @@ button:hover,
 .hero h1 {
     color: #ffffff;
     font-size: clamp(30px, 5vw, 48px);
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 .hero p {
     color: #ffffff;
     max-width: 750px;
     font-size: 18px;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 .hero .btn {
@@ -224,7 +262,7 @@ button:hover,
     font-size: 22px;
     font-weight: bold;
     margin: 20px 0;
-    color: var(--text);
+    color: #ffffff;
 }
 
 #texte-metier {
@@ -235,14 +273,16 @@ button:hover,
 
 #horloge {
     display: block;
-    color: #007bff;
-    font-size: 24px;
+    color: #ffffff;
+    font-size: 22px;
     font-weight: bold;
     text-align: center;
-    margin: 20px auto;
+    margin: 15px auto;
 }
 
-/* 6. SECTIONS GÃ‰NÃ‰RALES */
+
+/* 6. SECTIONS GÉNÉRALES */
+
 section {
     padding: 65px 8%;
     background: var(--surface);
@@ -252,7 +292,7 @@ section {
     border-radius: 15px;
     box-shadow: var(--shadow);
     scroll-margin-top: 120px;
-    transition: background 0.3s, color 0.3s;
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
 section h2 {
@@ -278,7 +318,9 @@ section p {
     margin-bottom: 15px;
 }
 
+
 /* 7. PHOTOS */
+
 .profile-photo,
 .photo-profil {
     width: 180px;
@@ -301,11 +343,13 @@ section p {
 }
 
 .photo-profil:hover {
-    transform: scale(1.1);
+    transform: scale(1.05);
     box-shadow: 0 12px 30px rgba(0, 123, 255, 0.45);
 }
 
-/* 8. COMPÃ‰TENCES ET CARTES */
+
+/* 8. COMPÉTENCES */
+
 .skills,
 .skills-container {
     display: flex;
@@ -328,7 +372,7 @@ section p {
 
 .skill-card:hover,
 .skills span:hover {
-    transform: translateY(-6px);
+    transform: translateY(-5px);
     background: #007bff;
     color: #ffffff;
     box-shadow: 0 8px 18px rgba(0, 123, 255, 0.25);
@@ -348,10 +392,12 @@ section p {
 .skill:hover {
     background: #007bff;
     color: #ffffff;
-    transform: scale(1.1);
+    transform: scale(1.05);
 }
 
-/* Barres de progression â€” section CompÃ©tences */
+
+/* 9. BARRES DE PROGRESSION */
+
 #competences .skill-progress {
     width: 100%;
     max-width: 700px;
@@ -364,13 +410,13 @@ section p {
     align-items: center;
     color: var(--text);
     font-weight: bold;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 #competences .progress-bar {
     display: block;
     width: 100%;
-    height: 16px;
+    height: 15px;
     background: #dce4ef;
     border-radius: 20px;
     overflow: hidden;
@@ -386,15 +432,31 @@ section p {
     animation: progression 1.5s ease forwards;
 }
 
-#competences .progress.html { width: 85%; }
-#competences .progress.css { width: 80%; }
-#competences .progress.javascript { width: 70%; }
-
-@keyframes progression {
-    to { transform: scaleX(1); }
+#competences .progress.html {
+    width: 85%;
 }
 
-/* 9. OUTILS, IA ET OBJECTIFS */
+#competences .progress.css {
+    width: 80%;
+}
+
+#competences .progress.javascript {
+    width: 70%;
+}
+
+#competences .progress.github {
+    width: 65%;
+}
+
+@keyframes progression {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+
+/* 10. OUTILS INFORMATIQUES */
+
 .outils {
     text-align: center;
     padding: 40px 20px;
@@ -435,7 +497,101 @@ section p {
     margin: 30px auto;
 }
 
-/* 10. PROJETS */
+.outils-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.outil-item {
+    background: var(--surface);
+    color: var(--text);
+    padding: 25px 12px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(128, 128, 128, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: apparitionOutils 0.8s ease both;
+}
+
+.outil-item img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.outil-item span {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.outil-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(23, 105, 224, 0.2);
+}
+
+.outil-item:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.outil-item:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.outil-item:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.outil-item:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+.outil-item:nth-child(6) {
+    animation-delay: 0.5s;
+}
+
+.outil-item:nth-child(7) {
+    animation-delay: 0.6s;
+}
+
+@keyframes apparitionOutils {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* 11. PROJETS */
+
+.projets {
+    padding: 50px 6%;
+    text-align: center;
+}
+
+.projets h2 {
+    color: var(--heading);
+    margin-bottom: 15px;
+}
+
+.projets-intro {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    line-height: 1.7;
+}
+
+.projets-container,
 .projects-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -443,68 +599,68 @@ section p {
     margin-top: 30px;
 }
 
-.project,
-.project-card {
+.projet-card,
+.project-card,
+.project {
     background: var(--surface);
     color: var(--text);
     padding: 25px;
-    border-radius: 15px;
-    border-left: 5px solid var(--primary);
+    border-radius: 16px;
     box-shadow: var(--shadow);
+    border: 1px solid rgba(23, 105, 224, 0.15);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.project {
-    max-width: 550px;
-    margin: 30px auto;
-    padding: 30px;
-    border-radius: 20px;
-    border: 1px solid rgba(0, 123, 255, 0.3);
+.projet-card:hover,
+.project-card:hover,
+.project:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(23, 105, 224, 0.18);
 }
 
-#projets .project {
-    background: var(--surface);
-    color: var(--text);
-    padding: 25px;
-    margin: 25px auto;
-    max-width: 750px;
-    border-radius: 16px;
-    border: 1px solid rgba(100, 120, 150, 0.15);
+.projet-icon,
+.project-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
 }
 
-.project h3,
+.projet-card h3,
 .project-card h3,
-#projets .project h3 {
+.project h3 {
     color: var(--heading);
     margin-bottom: 15px;
+    font-size: 19px;
 }
 
-#projets .project h4 {
-    color: var(--primary);
-    margin-bottom: 15px;
-}
-
-.project p,
+.projet-card p,
 .project-card p,
-#projets .project p {
+.project p {
     color: var(--text);
     line-height: 1.8;
 }
 
-.project:hover,
-.project-card:hover,
-#projets .project:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
-}
-
-.project-icon {
-    font-size: 45px;
+.project h4 {
+    color: var(--primary);
     margin-bottom: 15px;
 }
 
-#projets .project-icon {
-    font-size: 40px;
+.projet-technologies,
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.projet-technologies span,
+.project-tags span {
+    background: rgba(23, 105, 224, 0.10);
+    color: var(--primary);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 .project-tag {
@@ -516,24 +672,29 @@ section p {
     margin-top: 10px;
 }
 
-.project-tags,
-#projets .project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 20px 0;
+.projet-resultat,
+.project-status {
+    margin-top: 18px;
+    font-weight: bold;
+    color: var(--primary);
 }
 
-.project-tags span,
-#projets .project-tags span {
-    background: var(--primary);
-    color: #ffffff;
-    padding: 7px 14px;
-    border-radius: 20px;
-    font-size: 14px;
+
+/* 12. PARCOURS ET FORMATION */
+
+#parcours {
+    max-width: 950px;
+    line-height: 1.8;
 }
 
-/* 11. CONTACT ET WHATSAPP */
+#parcours p {
+    margin-bottom: 18px;
+    text-align: justify;
+}
+
+
+/* 13. CONTACT ET WHATSAPP */
+
 .whatsapp-buttons,
 .javascript-buttons {
     margin-top: 20px;
@@ -543,10 +704,12 @@ section p {
     background: #ffffff;
     color: var(--primary);
     margin: 6px;
+    padding: 10px 18px;
+    border-radius: 20px;
 }
 
-#contact,
-.contact {
+.contact,
+#contact {
     text-align: center;
     padding: 60px 20px;
 }
@@ -583,10 +746,10 @@ section p {
 #contact a:hover,
 .contact-buttons a:hover {
     background: #16324f;
+    color: #ffffff;
     transform: translateY(-4px);
 }
 
-/* Le lien e-mail reste lisible dans les deux modes */
 #contact a[href^="mailto:"],
 .contact a[href^="mailto:"] {
     background: #2878a5;
@@ -595,7 +758,63 @@ section p {
     visibility: visible;
 }
 
-/* 12. ANIMATIONS ET TEXTE */
+
+/* 14. QUIZ INTELLIGENCE ARTIFICIELLE */
+
+#quiz-container {
+    max-width: 750px;
+    margin: 25px auto;
+    padding: 25px;
+    background: var(--background);
+    color: var(--text);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+#question {
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: var(--heading);
+}
+
+#reponses {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.reponse {
+    padding: 12px 18px;
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.reponse:hover {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+#resultat-quiz {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+#question-suivante {
+    margin-top: 20px;
+    padding: 12px 22px;
+    background: var(--primary);
+    color: #ffffff;
+    border-radius: 25px;
+}
+
+
+/* 15. ANIMATIONS */
+
 .apparition {
     opacity: 0;
     transform: translateY(30px);
@@ -622,24 +841,16 @@ section p {
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-@keyframes apparition {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
 
-/* 13. BOUTON RETOUR EN HAUT ET PIED DE PAGE */
+/* 16. RETOUR EN HAUT */
+
 #haut-page {
     position: fixed;
     bottom: 25px;
@@ -663,6 +874,9 @@ section p {
     transform: translateY(-5px);
 }
 
+
+/* 17. PIED DE PAGE */
+
 footer {
     background: #082f78;
     color: #ffffff;
@@ -672,53 +886,73 @@ footer {
 }
 
 
-/* 14. ADAPTATION AUX ÉCRANS */
+/* 18. TABLETTES ET PETITS ORDINATEURS */
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
 
-/* 14. ADAPTATION AUX ÉCRANS */
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    section {
+        padding: 50px 6%;
+    }
+
+}
+
+
+/* 19. TÉLÉPHONES */
 
 @media (max-width: 768px) {
 
     header {
         flex-direction: column;
         text-align: center;
+        padding: 10px 4%;
     }
 
     nav {
         justify-content: center;
-        gap: 6px;
-        padding: 12px 8px;
+        gap: 5px;
+        padding: 8px 4px;
     }
 
     nav a {
-        font-size: 13px;
-        padding: 8px 10px;
+        font-size: 12px;
+        padding: 7px 8px;
     }
 
     .hero {
+        min-height: auto;
         padding: 50px 6%;
     }
 
     .hero h1 {
         font-size: 28px;
-        text-align: center;
     }
 
     .hero p {
         font-size: 16px;
     }
 
+    .metier-anime {
+        font-size: 19px;
+    }
+
     .texte-anime {
         font-size: 16px;
-        padding: 0 15px;
-        text-align: center;
+        padding: 0 10px;
     }
 
     section {
         padding: 40px 6%;
         margin: 15px;
-        scroll-margin-top: 120px;
+        scroll-margin-top: 150px;
     }
 
     section h2 {
@@ -739,60 +973,31 @@ footer {
         height: 13px;
     }
 
-    #projets .project {
-        padding: 18px;
-        margin: 18px 10px;
+    .projets-container,
+    .projects-container {
+        grid-template-columns: 1fr;
     }
 
-    #projets .project-icon {
-        font-size: 32px;
+    .projet-card,
+    .project-card,
+    .project {
+        padding: 20px;
     }
 
-    .project-card {
-        width: 100%;
+    #parcours p {
+        text-align: left;
     }
+
+    .outils-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
 }
 
-/* PETITS ÉCRANS */
 
-@media (max-width: 600px) {
-
-    nav {
-        gap: 6px;
-        padding: 12px 5px;
-    }
-
-    nav a {
-        font-size: 13px;
-        padding: 8px 10px;
-    }
-
-    .sous-titre {
-        font-size: 17px;
-    }
-}
-
-/* TRÈS PETITS ÉCRANS */
+/* 20. TRÈS PETITS ÉCRANS */
 
 @media (max-width: 400px) {
-
-    .hero h1 {
-        font-size: 26px;
-    }
-
-    nav {
-        gap: 9px;
-    }
-}
-
-
-/* MENU ADAPTÉ AUX IPHONES */
-@media screen and (max-width: 600px) {
-
-    header {
-        padding: 8px 4%;
-        gap: 6px;
-    }
 
     .logo {
         font-size: 19px;
@@ -800,370 +1005,59 @@ footer {
 
     nav {
         gap: 4px;
-        padding: 4px;
     }
-
-   
-/* COMPETENCES TECHNIQUES */
-#competences {
-    padding: 40px 6%;
-}
-
-#competences h2 {
-    text-align: center;
-    margin-bottom: 30px;
-    color: var(--heading);
-}
-
-.skill-progress {
-    max-width: 750px;
-    margin: 20px auto;
-}
-
-.skill-info {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-    font-weight: bold;
-}
-
-.progress-bar {
-    width: 100%;
-    height: 12px;
-    background: #dce5f2;
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.progress {
-    height: 100%;
-    border-radius: 20px;
-    background: linear-gradient(90deg, #1769e0, #42a5f5);
-}
-
-.progress.html {
-    width: 45%;
-}
-
-.progress.css {
-    width: 35%;
-}
-
-.progress.javascript {
-    width: 15%;
-}
-
-@media screen and (max-width: 600px) {
-    #competences {
-        padding: 25px 5%;
-    }
-
-    .skill-info {
-        font-size: 14px;
-    }
-}
-
 
     nav a {
         font-size: 11px;
-        padding: 5px 7px;
-    }
-}
-
-
-/* ===== SECTION MES PROJETS ===== */
-
-.projets {
-    padding: 50px 6%;
-    text-align: center;
-}
-
-.projets h2 {
-    color: var(--heading);
-    margin-bottom: 15px;
-}
-
-.projets-intro {
-    max-width: 700px;
-    margin: 0 auto 30px;
-    line-height: 1.7;
-}
-
-.project {
-    max-width: 750px;
-    margin: 25px auto;
-    padding: 25px;
-    background: var(--surface);
-    color: var(--text);
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    border: 1px solid rgba(23, 105, 224, 0.15);
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
-}
-
-.project:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(23, 105, 224, 0.15);
-}
-
-.project-icon {
-    font-size: 42px;
-    margin-bottom: 12px;
-}
-
-.project h3 {
-    color: var(--heading);
-    margin-bottom: 12px;
-}
-
-.project h4 {
-    margin-bottom: 12px;
-    color: var(--primary);
-}
-
-.project p {
-    line-height: 1.7;
-    margin-bottom: 15px;
-}
-
-.project-tags {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 18px 0;
-}
-
-.project-tags span {
-    background: rgba(23, 105, 224, 0.10);
-    color: var(--primary);
-    padding: 7px 12px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.project-status {
-    color: var(--primary);
-    font-weight: bold;
-}
-
-@media screen and (max-width: 600px) {
-    .projets {
-        padding: 30px 4%;
+        padding: 6px;
     }
 
-    .project {
-        padding: 18px;
-        margin: 18px auto;
+    .hero h1 {
+        font-size: 25px;
     }
 
-    .project-icon {
-        font-size: 34px;
+    .hero .btn {
+        width: 100%;
+        max-width: 280px;
+        margin: 6px auto;
     }
 
-    .project-tags span {
-        font-size: 12px;
-    }
-}
-
-
-#parcours {
-    padding: 50px 6%;
-    max-width: 950px;
-    margin: 30px auto;
-    background: var(--surface);
-    color: var(--text);
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    line-height: 1.8;
-}
-
-#parcours h2 {
-    text-align: center;
-    color: var(--heading);
-    margin-bottom: 25px;
-}
-
-#parcours p {
-    margin-bottom: 18px;
-    text-align: justify;
-}
-
-@media screen and (max-width: 600px) {
-    #parcours {
-        padding: 25px 5%;
-        margin: 20px 4%;
+    section {
+        padding: 30px 5%;
+        margin: 12px;
     }
 
-   
-/* MES OUTILS INFORMATIQUES */
-
-.outils-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 20px;
-    margin-top: 30px;
-}
-
-.outil-item {
-    background: var(--surface);
-    color: var(--text);
-    padding: 25px 12px;
-    border-radius: 15px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-    box-shadow: var(--shadow);
-    border: 1px solid rgba(128, 128, 128, 0.15);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.outil-item img {
-    width: 45px;
-    height: 45px;
-    object-fit: contain;
-}
-
-.outil-item span {
-    font-weight: 600;
-    font-size: 14px;
-}
-
-.outil-item:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 25px rgba(23, 105, 224, 0.2);
-}
-
-   
-/* ANIMATION DES OUTILS */
-
-@keyframes apparitionOutils {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
+    section h2 {
+        font-size: 22px;
     }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.outil-item {
-    animation: apparitionOutils 0.8s ease both;
-}
-
-.outil-item:nth-child(2) {
-    animation-delay: 0.1s;
-}
-
-.outil-item:nth-child(3) {
-    animation-delay: 0.2s;
-}
-
-.outil-item:nth-child(4) {
-    animation-delay: 0.3s;
-}
-
-.outil-item:nth-child(5) {
-    animation-delay: 0.4s;
-}
-
-.outil-item:nth-child(6) {
-    animation-delay: 0.5s;
-}
-
-.outil-item:nth-child(7) {
-    animation-delay: 0.6s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .outil-item {
-        animation: none;
-        transition: none;
-    }
-}
-
-   
-/* DESIGN PROFESSIONNEL DES PROJETS */
-
-.projets-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 25px;
-    margin-top: 30px;
-}
-
-.projet-card {
-    background: var(--surface);
-    color: var(--text);
-    padding: 25px;
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    border: 1px solid rgba(128, 128, 128, 0.15);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.projet-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 25px rgba(23, 105, 224, 0.18);
-}
-
-.projet-icon {
-    font-size: 40px;
-    margin-bottom: 15px;
-}
-
-.projet-card h3 {
-    color: var(--heading);
-    margin-bottom: 15px;
-    font-size: 19px;
-}
-
-.projet-card p {
-    line-height: 1.7;
-}
-
-.projet-technologies {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 18px;
-}
-
-.projet-technologies span {
-    background: rgba(23, 105, 224, 0.10);
-    color: var(--primary);
-    padding: 6px 11px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.projet-resultat {
-    margin-top: 18px;
-    font-weight: bold;
-    color: var(--primary);
-}
-
-@media (max-width: 600px) {
-    .projets-container {
+    .outils-grid {
         grid-template-columns: 1fr;
     }
 
-    .projet-card {
-        padding: 20px;
+    #quiz-container {
+        padding: 18px;
     }
+
+    #haut-page {
+        bottom: 15px;
+        right: 15px;
+    }
+
 }
 
 
-    #parcours p {
-        text-align: left;
-        font-size: 14px;
+/* 21. ACCESSIBILITÉ : LIMITER LES ANIMATIONS */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
+
 }
