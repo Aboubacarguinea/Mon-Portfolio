@@ -1103,3 +1103,32 @@ body.mode-sombre #competences .progress-bar {
         height: 13px;
     }
 }
+
+
+/* MES OUTILS INFORMATIQUES */
+
+#outils .skills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+#outils .skills span {
+    background: var(--surface);
+    color: var(--text);
+    padding: 16px 24px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(100, 120, 150, 0.2);
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+#outils .skills span:hover {
+    transform: translateY(-5px);
+    background: var(--primary);
+    color: white;
+}
