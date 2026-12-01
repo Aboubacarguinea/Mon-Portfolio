@@ -106,15 +106,13 @@ nav {
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
-    padding: 18px 15px;
-    background: var(--surface);
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    width: 100%;
-    backdrop-filter: blur(12px);
+    gap: 8px;
+    padding: 8px 10px;
+    background: transparent;
+    box-shadow: none;
+    width: auto;
+    position: static;
+    backdrop-filter: none;
 }
 
 nav a {
@@ -131,16 +129,6 @@ nav a:hover {
     color: #ffffff;
     background: #2563eb;
     transform: translateY(-3px);
-}
-
-/* 4. BOUTONS */
-button {
-    cursor: pointer;
-    border: none;
-    border-radius: 25px;
-    padding: 12px 22px;
-    font-weight: bold;
-    transition: all 0.3s ease;
 }
 
 button:hover,
