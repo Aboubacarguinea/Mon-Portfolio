@@ -83,12 +83,12 @@ body.mode-sombre .contact a[href^="mailto:"] {
 /* 3. EN-TÃŠTE ET NAVIGATION */
 header {
     background: var(--surface);
-    padding: 18px 6%;
+    padding: 10px 6%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 10px;
     box-shadow: var(--shadow);
     position: sticky;
     top: 0;
@@ -96,7 +96,7 @@ header {
 }
 
 .logo {
-    font-size: 25px;
+    font-size: 22px;
     font-weight: bold;
     color: var(--primary);
 }
@@ -121,7 +121,8 @@ nav a {
     color: var(--text);
     text-decoration: none;
     font-weight: 600;
-    padding: 10px 14px;
+    font-size: 14px;
+    padding: 7px 10px;
     border-radius: 8px;
     transition: all 0.3s ease;
 }
