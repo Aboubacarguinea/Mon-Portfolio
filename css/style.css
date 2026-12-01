@@ -968,3 +968,38 @@ footer {
         font-size: 12px;
     }
 }
+
+
+#parcours {
+    padding: 50px 6%;
+    max-width: 950px;
+    margin: 30px auto;
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    line-height: 1.8;
+}
+
+#parcours h2 {
+    text-align: center;
+    color: var(--heading);
+    margin-bottom: 25px;
+}
+
+#parcours p {
+    margin-bottom: 18px;
+    text-align: justify;
+}
+
+@media screen and (max-width: 600px) {
+    #parcours {
+        padding: 25px 5%;
+        margin: 20px 4%;
+    }
+
+    #parcours p {
+        text-align: left;
+        font-size: 14px;
+    }
+}
