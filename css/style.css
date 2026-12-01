@@ -803,6 +803,68 @@ footer {
         padding: 4px;
     }
 
+   
+/* COMPETENCES TECHNIQUES */
+#competences {
+    padding: 40px 6%;
+}
+
+#competences h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--heading);
+}
+
+.skill-progress {
+    max-width: 750px;
+    margin: 20px auto;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #dce5f2;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #1769e0, #42a5f5);
+}
+
+.progress.html {
+    width: 45%;
+}
+
+.progress.css {
+    width: 35%;
+}
+
+.progress.javascript {
+    width: 15%;
+}
+
+@media screen and (max-width: 600px) {
+    #competences {
+        padding: 25px 5%;
+    }
+
+    .skill-info {
+        font-size: 14px;
+    }
+}
+
+
     nav a {
         font-size: 11px;
         padding: 5px 7px;
