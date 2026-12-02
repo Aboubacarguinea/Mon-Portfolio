@@ -313,15 +313,18 @@ const retourHaut = document.getElementById("retour-haut");
 
        // RECOMMENCER LE QUIZ
 
-        recommencerButton.addEventListener("click", function () {
+recommencerButton.addEventListener("click", function () {
 
-            numero = 0;
-            score = 0;
+    numero = 0;
+    score = 0;
 
-            afficherQuestion();
-        });
+    afficherQuestion();
+});
 
+// AFFICHER LA PREMIÈRE QUESTION
+afficherQuestion();
 
+} // FIN DU QUIZ
     // 5. HORLOGE
 
     const horloge = document.getElementById("horloge");
