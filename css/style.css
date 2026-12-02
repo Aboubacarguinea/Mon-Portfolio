@@ -1196,6 +1196,40 @@ button, .btn {
 }
 
 
+/* MODE SOMBRE */
+body.mode-sombre {
+    --background: #121212;
+    --surface: #1e1e1e;
+    --text: #eeeeee;
+    --heading: #90bfff;
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+
+    background-color: var(--background) !important;
+    color: var(--text);
+}
+
+body.mode-sombre section,
+body.mode-sombre header,
+body.mode-sombre footer,
+body.mode-sombre .card,
+body.mode-sombre .projets-container > div {
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+body.mode-sombre h1,
+body.mode-sombre h2,
+body.mode-sombre h3 {
+    color: var(--heading);
+}
+
+body.mode-sombre p,
+body.mode-sombre li,
+body.mode-sombre label {
+    color: var(--text);
+}
+
+
 #retour-haut:hover {
     background: #0d47a1;
     transform: translateY(-4px);
