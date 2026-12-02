@@ -1474,3 +1474,149 @@ body.mode-sombre a {
         font-size: 18px;
     }
 }
+
+
+/* =====================================
+   SECTION INTELLIGENCE ARTIFICIELLE
+===================================== */
+
+.ia {
+    padding: 70px 8%;
+    background: var(--background);
+    color: var(--text);
+    text-align: center;
+}
+
+.ia h2 {
+    color: var(--heading);
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.ia-intro {
+    max-width: 800px;
+    margin: 0 auto 40px;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+/* CARTES DES DOMAINES IA */
+
+.ia-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    margin-bottom: 60px;
+}
+
+.ia-card {
+    background: var(--surface);
+    padding: 30px 22px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(23, 105, 224, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ia-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(23, 105, 224, 0.2);
+}
+
+.ia-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.ia-card h3 {
+    color: var(--heading);
+    margin-bottom: 15px;
+}
+
+.ia-card p {
+    line-height: 1.7;
+    color: var(--text);
+}
+
+/* MES COMPETENCES EN IA */
+
+.competences-ia {
+    margin-top: 40px;
+}
+
+.competences-ia h3 {
+    color: var(--heading);
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+}
+
+.competences-ia > p {
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+.competences-ia-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.competence-ia {
+    background: var(--surface);
+    padding: 25px 18px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    border-bottom: 4px solid var(--primary);
+    transition: transform 0.3s ease;
+}
+
+.competence-ia:hover {
+    transform: translateY(-6px);
+}
+
+.competence-ia span {
+    font-size: 35px;
+}
+
+.competence-ia h4 {
+    color: var(--heading);
+    margin: 12px 0;
+    font-size: 1.2rem;
+}
+
+.competence-ia p {
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.competence-ia small {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 7px 14px;
+    border-radius: 20px;
+    background: rgba(23, 105, 224, 0.12);
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* ADAPTATION AUX TELEPHONES */
+
+@media (max-width: 600px) {
+    .ia {
+        padding: 45px 5%;
+    }
+
+    .ia h2 {
+        font-size: 1.7rem;
+    }
+
+    .ia-container,
+    .competences-ia-container {
+        grid-template-columns: 1fr;
+    }
+
+    .ia-card,
+    .competence-ia {
+        padding: 22px 18px;
+    }
+}
