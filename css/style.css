@@ -1282,3 +1282,23 @@ body.mode-sombre .outils {
 body.mode-sombre a {
     color: #90bfff;
 }
+
+/* SECTION INTELLIGENCE ARTIFICIELLE */
+
+.ia {
+    padding: 50px 20px;
+    text-align: center;
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.ia h2 {
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.ia ul {
+    display: inline-block;
+    text-align: left;
+    line-height: 2;
+}
