@@ -1,6 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
-
+// 1. BOUTON RETOUR EN HAUT
+const retourHaut = document.getElementById("retour-haut");
     // 1. ASSISTANT IA INTERACTIF
 
     const questionIA = document.getElementById("question-ia");
@@ -308,7 +309,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
 
-        // RECOMMENCER LE QUIZ
+       // RECOMMENCER LE QUIZ
 
         recommencerButton.addEventListener("click", function () {
 
@@ -317,14 +318,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             afficherQuestion();
         });
-
-
-        // LANCER LE QUIZ
-
-        recommencerButton.hidden = true;
-
-        afficherQuestion();
-    }
 
 
     // 5. HORLOGE
