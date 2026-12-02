@@ -556,47 +556,35 @@
 
     <!-- QUIZ INTELLIGENCE ARTIFICIELLE -->
 
-    <section id="quiz-ia" class="outils">
+    
+<section id="quiz-ia" class="quiz-ia">
 
-        <h2>🤖 Découvrir l'intelligence artificielle</h2>
+    <h2>🤖 Découvrir l'intelligence artificielle</h2>
 
-        <p>
-            Testez vos connaissances sur l'intelligence artificielle
-            avec ce petit quiz interactif.
-        </p>
+    <p>
+        Testez vos connaissances sur l'intelligence
+        artificielle avec ce petit quiz interactif.
+    </p>
 
-        <div id="quiz-container">
+    <div class="question-ia">
+        <h3>Question 1 : Que signifie IA ?</h3>
 
-            <h3 id="question">
-                Question 1 : Que signifie IA ?
-            </h3>
+        <button onclick="verifierIA(this, false)">
+            Internet automatique
+        </button>
 
-            <div id="reponses">
+        <button onclick="verifierIA(this, true)">
+            Intelligence artificielle
+        </button>
 
-                <button class="reponse" data-correct="false">
-                    Internet automatique
-                </button>
+        <button onclick="verifierIA(this, false)">
+            Informatique avancée
+        </button>
 
-                <button class="reponse" data-correct="true">
-                    Intelligence artificielle
-                </button>
+        <p class="resultat-ia"></p>
+    </div>
 
-                <button class="reponse" data-correct="false">
-                    Informatique avancée
-                </button>
-
-            </div>
-
-            <p id="resultat-quiz"></p>
-
-            <button id="question-suivante" type="button" hidden>
-                Question suivante
-            </button>
-
-        </div>
-
-    </section>
-
+</section>
 
     <!-- CONTACT -->
 
