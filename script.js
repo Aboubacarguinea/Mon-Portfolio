@@ -1,22 +1,13 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
-    // =====================================
     // 1. BOUTON RETOUR EN HAUT
-    // =====================================
-
     const retourHaut = document.getElementById("retour-haut");
 
     if (retourHaut) {
-
-        function afficherRetourHaut() {
+        window.addEventListener("scroll", function () {
             retourHaut.style.display =
                 window.scrollY > 300 ? "block" : "none";
-        }
-
-        afficherRetourHaut();
-
-        window.addEventListener("scroll", afficherRetourHaut);
+        });
 
         retourHaut.addEventListener("click", function () {
             window.scrollTo({
@@ -27,88 +18,233 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // =====================================
-    // 2. MODE SOMBRE ET MODE CLAIR
-    // =====================================
+    // 2. BOUTON ME SALUER
+    const saluerButton = document.getElementById("saluer");
 
-    const darkMode = document.getElementById("darkMode");
-
-    // Restaurer le thème enregistré
-    const themeEnregistre = localStorage.getItem("theme");
-
-    if (themeEnregistre === "dark") {
-        document.body.classList.add("mode-sombre");
-    } else {
-        document.body.classList.remove("mode-sombre");
+    if (saluerButton) {
+        saluerButton.addEventListener("click", function () {
+            alert("Bienvenue sur mon portfolio ! Je suis Aboubacar Camara.");
+        });
     }
 
-    if (darkMode) {
 
-        // Afficher le bon texte du bouton
-        darkMode.textContent =
-            document.body.classList.contains("mode-sombre")
-                ? "☀️ Mode clair"
-                : "🌙 Mode sombre";
+    // 3. MODE SOMBRE
+    const darkMode = document.getElementById("darkMode");
+
+    if (darkMode) {
+        const themeEnregistre = localStorage.getItem("portfolio-theme");
+
+        if (themeEnregistre === "dark") {
+            document.body.classList.add("mode-sombre");
+            darkMode.textContent = "☀️ Mode clair";
+        } else {
+            document.body.classList.remove("mode-sombre");
+            darkMode.textContent = "🌙 Mode sombre";
+        }
 
         darkMode.addEventListener("click", function () {
-
             document.body.classList.toggle("mode-sombre");
 
             const sombre =
                 document.body.classList.contains("mode-sombre");
 
-            darkMode.textContent = sombre
-                ? "☀️ Mode clair"
-                : "🌙 Mode sombre";
-
-            // Enregistrer le choix
-            localStorage.setItem(
-                "theme",
-                sombre ? "dark" : "light"
-            );
-
+            if (sombre) {
+                darkMode.textContent = "☀️ Mode clair";
+                localStorage.setItem("portfolio-theme", "dark");
+            } else {
+                darkMode.textContent = "🌙 Mode sombre";
+                localStorage.setItem("portfolio-theme", "light");
+            }
         });
     }
 
 
-    // =====================================
-    // 3. BOUTON ME SALUER
-    // =====================================
+    // 4. QUIZ SUR L'INTELLIGENCE ARTIFICIELLE
+    const questions = [
+        {
+            question: "Que signifie IA ?",
+            reponses: [
+                "Internet automatique",
+                "Intelligence artificielle",
+                "Informatique avancée"
+            ],
+            correcte: 1
+        },
+        {
+            question: "Quel est le rôle de l'IA ?",
+            reponses: [
+                "Aider les machines à réaliser des tâches intelligentes",
+                "Uniquement jouer aux jeux",
+                "Remplacer Internet"
+            ],
+            correcte: 0
+        },
+        {
+            question: "Qu'est-ce que le Machine Learning ?",
+            reponses: [
+                "Un ordinateur portable",
+                "Une méthode permettant aux machines d'apprendre à partir des données",
+                "Un réseau social"
+            ],
+            correcte: 1
+        },
+        {
+            question: "Quel outil utilise l'IA pour générer du texte ?",
+            reponses: [
+                "ChatGPT",
+                "Une calculatrice simple",
+                "Un clavier"
+            ],
+            correcte: 0
+        },
+        {
+            question: "Dans quels domaines utilise-t-on l'IA ?",
+            reponses: [
+                "Seulement dans les jeux",
+                "Seulement dans les écoles",
+                "La médecine, l'éducation, le commerce et l'industrie"
+            ],
+            correcte: 2
+        }
+    ];
 
-    const saluerButton = document.getElementById("saluer");
+    const questionElement = document.getElementById("question");
+    const reponsesElement = document.getElementById("reponses");
+    const resultatElement = document.getElementById("resultat-quiz");
+    const progressionElement = document.getElementById("progression");
+    const suivantButton = document.getElementById("suivant");
+    const scoreElement = document.getElementById("score-final");
+    const recommencerButton = document.getElementById("recommencer");
 
-    if (saluerButton) {
+    // Vérifier que le HTML du quiz existe
+    if (
+        questionElement &&
+        reponsesElement &&
+        resultatElement &&
+        progressionElement &&
+        suivantButton &&
+        scoreElement &&
+        recommencerButton
+    ) {
 
-        saluerButton.addEventListener("click", function () {
+        let numero = 0;
+        let score = 0;
+        let repondu = false;
 
-            alert(
-                "Bienvenue sur mon portfolio ! Je suis Aboubacar Camara."
-            );
+        // AFFICHER UNE QUESTION
+        function afficherQuestion() {
 
-        });
-    }
+            repondu = false;
 
+            const q = questions[numero];
 
-    // =====================================
-    // 4. HORLOGE
-    // =====================================
+            questionElement.textContent =
+                "Question " + (numero + 1) + " : " + q.question;
 
-    const horloge = document.getElementById("horloge");
+            progressionElement.textContent =
+                "Question " + (numero + 1) + " sur " + questions.length;
 
-    if (horloge) {
+            resultatElement.textContent = "";
+            suivantButton.disabled = true;
+            reponsesElement.innerHTML = "";
 
-        function afficherHeure() {
+            q.reponses.forEach(function (reponse, index) {
 
-            const maintenant = new Date();
+                const bouton = document.createElement("button");
 
-            horloge.textContent =
-                maintenant.toLocaleTimeString("fr-FR");
+                bouton.textContent = reponse;
+                bouton.className = "reponse";
 
+                bouton.addEventListener("click", function () {
+
+                    if (repondu) return;
+
+                    repondu = true;
+
+                    const boutons =
+                        reponsesElement.querySelectorAll("button");
+
+                    boutons.forEach(function (b) {
+                        b.disabled = true;
+                    });
+
+                    if (index === q.correcte) {
+                        score++;
+
+                        resultatElement.textContent =
+                            "🎉 Bravo ! Bonne réponse.";
+
+                        resultatElement.style.color = "green";
+
+                    } else {
+                        resultatElement.textContent =
+                            "❌ Mauvaise réponse. La bonne réponse est : " +
+                            q.reponses[q.correcte];
+
+                        resultatElement.style.color = "red";
+                    }
+
+                    suivantButton.disabled = false;
+                });
+
+                reponsesElement.appendChild(bouton);
+            });
+
+            suivantButton.textContent =
+                numero === questions.length - 1
+                    ? "Voir mon résultat"
+                    : "Question suivante →";
         }
 
-        afficherHeure();
 
-        setInterval(afficherHeure, 1000);
+        // PASSER À LA QUESTION SUIVANTE
+        suivantButton.addEventListener("click", function () {
+
+            if (!repondu) return;
+
+            numero++;
+
+            if (numero < questions.length) {
+
+                afficherQuestion();
+
+            } else {
+
+                questionElement.textContent = "🎓 Quiz terminé !";
+
+                reponsesElement.innerHTML = "";
+                resultatElement.textContent = "";
+
+                progressionElement.textContent =
+                    "5 questions terminées";
+
+                scoreElement.textContent =
+                    "Votre score : " + score + " / 5";
+
+                suivantButton.hidden = true;
+                recommencerButton.hidden = false;
+            }
+        });
+
+
+        // RECOMMENCER LE QUIZ
+        recommencerButton.addEventListener("click", function () {
+
+            numero = 0;
+            score = 0;
+
+            suivantButton.hidden = false;
+            recommencerButton.hidden = true;
+
+            scoreElement.textContent = "";
+
+            afficherQuestion();
+        });
+
+
+        // LANCER LE QUIZ
+        recommencerButton.hidden = true;
+        afficherQuestion();
     }
 
 });
