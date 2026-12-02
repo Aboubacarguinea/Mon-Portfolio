@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+
     // 2. BOUTON ME SALUER
     const saluerButton = document.getElementById("saluer");
 
@@ -26,6 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
             alert("Bienvenue sur mon portfolio ! Je suis Aboubacar Camara.");
         });
     }
+
 
     // 3. MODE SOMBRE
     const darkMode = document.getElementById("darkMode");
@@ -44,7 +46,8 @@ document.addEventListener("DOMContentLoaded", function () {
         darkMode.addEventListener("click", function () {
             document.body.classList.toggle("mode-sombre");
 
-            const sombre = document.body.classList.contains("mode-sombre");
+            const sombre =
+                document.body.classList.contains("mode-sombre");
 
             if (sombre) {
                 darkMode.textContent = "☀️ Mode clair";
@@ -56,34 +59,8 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-});
 
-
-function verifierIA(bouton, correct) {
-
-    const resultat = bouton.parentElement
-        .querySelector(".resultat-ia");
-
-    const boutons = bouton.parentElement
-        .querySelectorAll("button");
-
-    boutons.forEach(b => b.disabled = true);
-
-    if (correct) {
-        resultat.textContent = "🎉 Bravo ! Bonne réponse.";
-        resultat.style.color = "green";
-    } else {
-        resultat.textContent =
-            "❌ Mauvaise réponse. La bonne réponse est Intelligence artificielle.";
-        resultat.style.color = "red";
-    }
-}
-
-
-// QUIZ IA - 5 QUESTIONS
-
-document.addEventListener("DOMContentLoaded", function () {
-
+    // 4. QUIZ SUR L'INTELLIGENCE ARTIFICIELLE
     const questions = [
         {
             question: "Que signifie IA ?",
@@ -140,104 +117,135 @@ document.addEventListener("DOMContentLoaded", function () {
     const scoreElement = document.getElementById("score-final");
     const recommencerButton = document.getElementById("recommencer");
 
-    if (!questionElement || !reponsesElement) return;
+    // Vérifier que le HTML du quiz existe
+    if (
+        questionElement &&
+        reponsesElement &&
+        resultatElement &&
+        progressionElement &&
+        suivantButton &&
+        scoreElement &&
+        recommencerButton
+    ) {
 
-    let numero = 0;
-    let score = 0;
-    let repondu = false;
+        let numero = 0;
+        let score = 0;
+        let repondu = false;
 
-    function afficherQuestion() {
+        // AFFICHER UNE QUESTION
+        function afficherQuestion() {
 
-        repondu = false;
+            repondu = false;
 
-        const q = questions[numero];
+            const q = questions[numero];
 
-        questionElement.textContent =
-            "Question " + (numero + 1) + " : " + q.question;
+            questionElement.textContent =
+                "Question " + (numero + 1) + " : " + q.question;
 
-        progressionElement.textContent =
-            "Question " + (numero + 1) + " sur 5";
+            progressionElement.textContent =
+                "Question " + (numero + 1) + " sur " + questions.length;
 
-        resultatElement.textContent = "";
-        suivantButton.disabled = true;
-        reponsesElement.innerHTML = "";
+            resultatElement.textContent = "";
+            suivantButton.disabled = true;
+            reponsesElement.innerHTML = "";
 
-        q.reponses.forEach(function (reponse, index) {
+            q.reponses.forEach(function (reponse, index) {
 
-            const bouton = document.createElement("button");
+                const bouton = document.createElement("button");
 
-            bouton.textContent = reponse;
-            bouton.className = "reponse";
+                bouton.textContent = reponse;
+                bouton.className = "reponse";
 
-            bouton.addEventListener("click", function () {
+                bouton.addEventListener("click", function () {
 
-                if (repondu) return;
+                    if (repondu) return;
 
-                repondu = true;
+                    repondu = true;
 
-                const boutons = reponsesElement.querySelectorAll("button");
+                    const boutons =
+                        reponsesElement.querySelectorAll("button");
 
-                boutons.forEach(b => b.disabled = true);
+                    boutons.forEach(function (b) {
+                        b.disabled = true;
+                    });
 
-                if (index === q.correcte) {
-                    score++;
-                    resultatElement.textContent = "🎉 Bravo ! Bonne réponse.";
-                    resultatElement.style.color = "green";
-                } else {
-                    resultatElement.textContent =
-                        "❌ Mauvaise réponse. La bonne réponse est : " +
-                        q.reponses[q.correcte];
-                    resultatElement.style.color = "red";
-                }
+                    if (index === q.correcte) {
+                        score++;
 
-                suivantButton.disabled = false;
+                        resultatElement.textContent =
+                            "🎉 Bravo ! Bonne réponse.";
+
+                        resultatElement.style.color = "green";
+
+                    } else {
+                        resultatElement.textContent =
+                            "❌ Mauvaise réponse. La bonne réponse est : " +
+                            q.reponses[q.correcte];
+
+                        resultatElement.style.color = "red";
+                    }
+
+                    suivantButton.disabled = false;
+                });
+
+                reponsesElement.appendChild(bouton);
             });
 
-            reponsesElement.appendChild(bouton);
+            suivantButton.textContent =
+                numero === questions.length - 1
+                    ? "Voir mon résultat"
+                    : "Question suivante →";
+        }
+
+
+        // PASSER À LA QUESTION SUIVANTE
+        suivantButton.addEventListener("click", function () {
+
+            if (!repondu) return;
+
+            numero++;
+
+            if (numero < questions.length) {
+
+                afficherQuestion();
+
+            } else {
+
+                questionElement.textContent = "🎓 Quiz terminé !";
+
+                reponsesElement.innerHTML = "";
+                resultatElement.textContent = "";
+
+                progressionElement.textContent =
+                    "5 questions terminées";
+
+                scoreElement.textContent =
+                    "Votre score : " + score + " / 5";
+
+                suivantButton.hidden = true;
+                recommencerButton.hidden = false;
+            }
         });
 
-        suivantButton.textContent =
-            numero === questions.length - 1
-                ? "Voir mon résultat"
-                : "Question suivante →";
-    }
 
-    suivantButton.addEventListener("click", function () {
+        // RECOMMENCER LE QUIZ
+        recommencerButton.addEventListener("click", function () {
 
-        if (!repondu) return;
+            numero = 0;
+            score = 0;
 
-        numero++;
+            suivantButton.hidden = false;
+            recommencerButton.hidden = true;
 
-        if (numero < questions.length) {
+            scoreElement.textContent = "";
+
             afficherQuestion();
-        } else {
-            questionElement.textContent = "🎓 Quiz terminé !";
-            reponsesElement.innerHTML = "";
-            resultatElement.textContent = "";
-            progressionElement.textContent = "5 questions terminées";
+        });
 
-            scoreElement.textContent =
-                "Votre score : " + score + " / 5";
 
-            suivantButton.hidden = true;
-            recommencerButton.hidden = false;
-        }
-    });
-
-    recommencerButton.addEventListener("click", function () {
-
-        numero = 0;
-        score = 0;
-
-        suivantButton.hidden = false;
+        // LANCER LE QUIZ
         recommencerButton.hidden = true;
-        scoreElement.textContent = "";
-
         afficherQuestion();
-    });
-
-    afficherQuestion();
-
-});
+    }
 
 });
