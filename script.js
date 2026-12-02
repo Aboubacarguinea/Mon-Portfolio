@@ -1,16 +1,19 @@
 
+
+
 document.addEventListener("DOMContentLoaded", function () {
 
     // 1. BOUTON RETOUR EN HAUT
     const retourHaut = document.getElementById("retour-haut");
 
     if (retourHaut) {
-        retourHaut.style.display = "none";
-
-        window.addEventListener("scroll", function () {
+        function afficherRetourHaut() {
             retourHaut.style.display =
                 window.scrollY > 300 ? "block" : "none";
-        });
+        }
+
+        afficherRetourHaut();
+        window.addEventListener("scroll", afficherRetourHaut);
 
         retourHaut.addEventListener("click", function () {
             window.scrollTo({
@@ -20,8 +23,35 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    // 2. MODE SOMBRE
+    const darkMode = document.getElementById("darkMode");
+    const themeEnregistre = localStorage.getItem("theme");
 
-    // 2. BOUTON ME SALUER
+    if (themeEnregistre === "dark") {
+        document.body.classList.add("mode-sombre");
+    }
+
+    if (darkMode) {
+        darkMode.textContent =
+            document.body.classList.contains("mode-sombre")
+                ? "☀️ Mode clair"
+                : "🌙 Mode sombre";
+
+        darkMode.addEventListener("click", function () {
+            document.body.classList.toggle("mode-sombre");
+
+            const sombre =
+                document.body.classList.contains("mode-sombre");
+
+            darkMode.textContent = sombre
+                ? "☀️ Mode clair"
+                : "🌙 Mode sombre";
+
+            localStorage.setItem("theme", sombre ? "dark" : "light");
+        });
+    }
+
+    // 3. BOUTON ME SALUER
     const saluerButton = document.getElementById("saluer");
 
     if (saluerButton) {
@@ -30,50 +60,12 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-
- 
-// MODE SOMBRE
-const darkMode = document.getElementById("darkMode");
-
-// Charger le thème enregistré
-const themeEnregistre = localStorage.getItem("theme");
-
-if (themeEnregistre === "dark") {
-    document.body.classList.add("mode-sombre");
-} else {
-    document.body.classList.remove("mode-sombre");
-}
-
-if (darkMode) {
-
-    darkMode.textContent =
-        document.body.classList.contains("mode-sombre")
-        ? "☀️ Mode clair"
-        : "🌙 Mode sombre";
-
-    darkMode.addEventListener("click", function () {
-
-        document.body.classList.toggle("mode-sombre");
-
-        const sombre = document.body.classList.contains("mode-sombre");
-
-        darkMode.textContent = sombre
-            ? "☀️ Mode clair"
-            : "🌙 Mode sombre";
-
-        localStorage.setItem("theme", sombre ? "dark" : "light");
-
-    });
-}
-
     // 4. HORLOGE
     const horloge = document.getElementById("horloge");
 
     if (horloge) {
-
         function afficherHeure() {
             const maintenant = new Date();
-
             horloge.textContent =
                 maintenant.toLocaleTimeString("fr-FR");
         }
@@ -82,6 +74,7 @@ if (darkMode) {
         setInterval(afficherHeure, 1000);
     }
 
+});
 
     // 5. ANIMATION DES MÉTIERS
     const texteMetier = document.getElementById("texte-metier");
