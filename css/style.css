@@ -1253,3 +1253,32 @@ body.mode-sombre label {
     background: #0d47a1;
     transform: translateY(-4px);
 }
+/* CORRECTION DU MODE SOMBRE */
+
+body.mode-sombre nav {
+    background-color: #1e1e1e;
+}
+
+body.mode-sombre nav a {
+    color: #eeeeee;
+}
+
+body.mode-sombre nav a:hover {
+    color: #90bfff;
+}
+
+body.mode-sombre button {
+    color: #ffffff;
+}
+
+body.mode-sombre .hero,
+body.mode-sombre .contact,
+body.mode-sombre .competences,
+body.mode-sombre .outils {
+    background-color: #1e1e1e;
+    color: #eeeeee;
+}
+
+body.mode-sombre a {
+    color: #90bfff;
+}
