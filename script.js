@@ -78,3 +78,36 @@ function verifierIA(bouton, correct) {
         resultat.style.color = "red";
     }
 }
+
+
+// QUIZ INTELLIGENCE ARTIFICIELLE
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const reponses = document.querySelectorAll("#reponses .reponse");
+    const resultat = document.getElementById("resultat-quiz");
+
+    reponses.forEach(function (bouton) {
+
+        bouton.addEventListener("click", function () {
+
+            const correct = this.dataset.correct === "true";
+
+            reponses.forEach(function (b) {
+                b.disabled = true;
+            });
+
+            if (correct) {
+                resultat.textContent = "🎉 Bravo ! Bonne réponse.";
+                resultat.style.color = "green";
+            } else {
+                resultat.textContent =
+                    "❌ Mauvaise réponse. La bonne réponse est Intelligence artificielle.";
+                resultat.style.color = "red";
+            }
+
+        });
+
+    });
+
+});
