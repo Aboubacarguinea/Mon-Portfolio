@@ -31,48 +31,40 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // 3. MODE SOMBRE ET MODE CLAIR
-    const darkMode = document.getElementById("darkMode");
+ 
+// MODE SOMBRE
+const darkMode = document.getElementById("darkMode");
 
-    if (darkMode) {
+// Charger le thème enregistré
+const themeEnregistre = localStorage.getItem("theme");
 
-        let theme = "light";
+if (themeEnregistre === "dark") {
+    document.body.classList.add("mode-sombre");
+} else {
+    document.body.classList.remove("mode-sombre");
+}
 
-        try {
-            theme = localStorage.getItem("portfolio-theme") || "light";
-        } catch (error) {
-            console.warn("Stockage du thème indisponible.");
-        }
+if (darkMode) {
 
-        document.body.classList.toggle(
-            "mode-sombre",
-            theme === "dark"
-        );
+    darkMode.textContent =
+        document.body.classList.contains("mode-sombre")
+        ? "☀️ Mode clair"
+        : "🌙 Mode sombre";
 
-        darkMode.textContent =
-            theme === "dark" ? "☀️ Mode clair" : "🌙 Mode sombre";
+    darkMode.addEventListener("click", function () {
 
-        darkMode.addEventListener("click", function () {
+        document.body.classList.toggle("mode-sombre");
 
-            document.body.classList.toggle("mode-sombre");
+        const sombre = document.body.classList.contains("mode-sombre");
 
-            const sombre =
-                document.body.classList.contains("mode-sombre");
+        darkMode.textContent = sombre
+            ? "☀️ Mode clair"
+            : "🌙 Mode sombre";
 
-            darkMode.textContent =
-                sombre ? "☀️ Mode clair" : "🌙 Mode sombre";
+        localStorage.setItem("theme", sombre ? "dark" : "light");
 
-            try {
-                localStorage.setItem(
-                    "portfolio-theme",
-                    sombre ? "dark" : "light"
-                );
-            } catch (error) {
-                console.warn("Impossible d'enregistrer le thème.");
-            }
-        });
-    }
-
+    });
+}
 
     // 4. HORLOGE
     const horloge = document.getElementById("horloge");
