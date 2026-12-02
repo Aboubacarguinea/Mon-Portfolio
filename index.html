@@ -554,37 +554,27 @@
     </section>
 
 
-    <!-- QUIZ INTELLIGENCE ARTIFICIELLE -->
-
     
-<section id="quiz-ia" class="quiz-ia">
+<div class="question-ia">
 
-    <h2>🤖 Découvrir l'intelligence artificielle</h2>
+    <h3>Question 1 : Que signifie IA ?</h3>
 
-    <p>
-        Testez vos connaissances sur l'intelligence
-        artificielle avec ce petit quiz interactif.
-    </p>
+    <button onclick="verifierIA(this, false)">
+        Internet automatique
+    </button>
 
-    <div class="question-ia">
-        <h3>Question 1 : Que signifie IA ?</h3>
+    <button onclick="verifierIA(this, true)">
+        Intelligence artificielle
+    </button>
 
-        <button onclick="verifierIA(this, false)">
-            Internet automatique
-        </button>
+    <button onclick="verifierIA(this, false)">
+        Informatique avancée
+    </button>
 
-        <button onclick="verifierIA(this, true)">
-            Intelligence artificielle
-        </button>
+    <p class="resultat-ia"></p>
 
-        <button onclick="verifierIA(this, false)">
-            Informatique avancée
-        </button>
+</div>
 
-        <p class="resultat-ia"></p>
-    </div>
-
-</section>
 
     <!-- CONTACT -->
 
@@ -653,16 +643,20 @@
 
     </div>
 
-    <p class="copyright">
-        © 2026 Aboubacar Camara - Tous droits réservés.
-    </p>
+    
+<p class="copyright">
+    © 2026 Aboubacar Camara - Tous droits réservés.
+</p>
 
 </footer>
-    
-<button id="retour-haut" title="Retour en haut" aria-label="Retour en haut">
+
+<button id="retour-haut"
+        title="Retour en haut"
+        aria-label="Retour en haut">
     ↑
 </button>
 
+<script src="script.js" defer></script>
 
 </body>
 </html>
