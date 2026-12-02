@@ -1,7 +1,9 @@
 
 document.addEventListener("DOMContentLoaded", function () {
+    
 // 1. BOUTON RETOUR EN HAUT
 const retourHaut = document.getElementById("retour-haut");
+    
     // 1. ASSISTANT IA INTERACTIF
 
     const questionIA = document.getElementById("question-ia");
