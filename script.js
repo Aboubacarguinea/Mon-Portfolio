@@ -57,3 +57,24 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+
+
+function verifierIA(bouton, correct) {
+
+    const resultat = bouton.parentElement
+        .querySelector(".resultat-ia");
+
+    const boutons = bouton.parentElement
+        .querySelectorAll("button");
+
+    boutons.forEach(b => b.disabled = true);
+
+    if (correct) {
+        resultat.textContent = "🎉 Bravo ! Bonne réponse.";
+        resultat.style.color = "green";
+    } else {
+        resultat.textContent =
+            "❌ Mauvaise réponse. La bonne réponse est Intelligence artificielle.";
+        resultat.style.color = "red";
+    }
+}
