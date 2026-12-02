@@ -1,29 +1,6 @@
 
 
-document.addEventListener("DOMContentLoaded", function () {
 
-    // 1. BOUTON RETOUR EN HAUT
-    const retourHaut = document.getElementById("retour-haut");
-
-    if (retourHaut) {
-
-        function afficherRetourHaut() {
-            retourHaut.style.display =
-                window.scrollY > 300 ? "block" : "none";
-        }
-
-        window.addEventListener("scroll", afficherRetourHaut);
-        afficherRetourHaut();
-
-        retourHaut.addEventListener("click", function () {
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-        });
-    }
-
-   
 // 2. ASSISTANT IA INTERACTIF
 const questionIA = document.getElementById("question-ia");
 const boutonIA = document.getElementById("bouton-ia");
