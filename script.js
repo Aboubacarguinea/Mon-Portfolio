@@ -23,63 +23,82 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // 2. ASSISTANT IA INTERACTIF
-    const questionIA = document.getElementById("question-ia");
-    const boutonIA = document.getElementById("bouton-ia");
-    const reponseIA = document.getElementById("reponse-ia");
+   
+// 2. ASSISTANT IA INTERACTIF
+const questionIA = document.getElementById("question-ia");
+const boutonIA = document.getElementById("bouton-ia");
+const reponseIA = document.getElementById("reponse-ia");
 
-    if (questionIA && boutonIA && reponseIA) {
+if (questionIA && boutonIA && reponseIA) {
 
-        function repondreIA() {
+    function repondreIA() {
 
-            const question = questionIA.value.toLowerCase().trim();
+        const question = questionIA.value.toLowerCase().trim();
 
-            if (question === "") {
-                reponseIA.textContent = "Écris d'abord une question !";
-                return;
-            }
-
-            let reponse = "";
-
-            if (question.includes("bonjour") || question.includes("salut")) {
-                reponse = "Bonjour ! 👋 Bienvenue dans mon assistant IA.";
-            }
-            else if (question.includes("intelligence artificielle") || question === "ia" || question.includes(" ia ")) {
-                reponse = "L'intelligence artificielle permet aux machines de réaliser des tâches nécessitant normalement l'intelligence humaine.";
-            }
-            else if (question.includes("machine learning")) {
-                reponse = "Le Machine Learning permet aux machines d'apprendre à partir des données.";
-            }
-            else if (question.includes("python")) {
-                reponse = "Python est un langage de programmation très utilisé dans l'intelligence artificielle.";
-            }
-            else if (question.includes("chatgpt")) {
-                reponse = "ChatGPT est un outil d'intelligence artificielle capable de comprendre des questions et de générer des réponses.";
-            }
-            else if (question.includes("robot")) {
-                reponse = "Un robot est une machine programmable qui peut effectuer différentes tâches automatiquement.";
-            }
-            else if (question.includes("merci")) {
-                reponse = "Avec plaisir ! 😊 Continue à apprendre l'intelligence artificielle.";
-            }
-            else if (question.includes("apprendre")) {
-                reponse = "Commence par apprendre Python, puis découvre l'analyse de données et le Machine Learning.";
-            }
-            else {
-                reponse = "Je ne connais pas encore cette réponse. Essaie : IA, Python, Machine Learning, ChatGPT ou Robot.";
-            }
-
-            reponseIA.textContent = reponse;
+        if (question === "") {
+            reponseIA.textContent = "Écris d'abord une question !";
+            return;
         }
 
-        boutonIA.addEventListener("click", repondreIA);
+        let reponse = "";
 
-        questionIA.addEventListener("keydown", function(event) {
-            if (event.key === "Enter") {
-                repondreIA();
-            }
-        });
+        if (question.includes("arabe") && question.includes("bonjour")) {
+            reponse = "En arabe, bonjour se dit : مرحباً (Marhaban). 👋";
+        }
+        else if (question.includes("arabe") && question.includes("merci")) {
+            reponse = "En arabe, merci se dit : شكراً (Shukran). 😊";
+        }
+        else if (
+            question.includes("arabe") &&
+            (question.includes("ça va") || question.includes("ca va"))
+        ) {
+            reponse = `
+En arabe, on dit : كيف حالك؟
+
+Prononciation : Kayfa haluka ?
+
+Traduction : Comment vas-tu ?
+            `;
+        }
+        else if (question.includes("bonjour") || question.includes("salut")) {
+            reponse = "Bonjour ! 👋 Bienvenue dans mon assistant IA.";
+        }
+        else if (question.includes("intelligence artificielle") || question === "ia" || question.includes(" ia ")) {
+            reponse = "L'intelligence artificielle permet aux machines de réaliser des tâches nécessitant normalement l'intelligence humaine.";
+        }
+        else if (question.includes("machine learning")) {
+            reponse = "Le Machine Learning permet aux machines d'apprendre à partir des données.";
+        }
+        else if (question.includes("python")) {
+            reponse = "Python est un langage de programmation très utilisé dans l'intelligence artificielle.";
+        }
+        else if (question.includes("chatgpt")) {
+            reponse = "ChatGPT est un outil d'intelligence artificielle capable de comprendre des questions et de générer des réponses.";
+        }
+        else if (question.includes("robot")) {
+            reponse = "Un robot est une machine programmable qui peut effectuer différentes tâches automatiquement.";
+        }
+        else if (question.includes("merci")) {
+            reponse = "Avec plaisir ! 😊 Continue à apprendre l'intelligence artificielle.";
+        }
+        else if (question.includes("apprendre")) {
+            reponse = "Commence par apprendre Python, puis découvre l'analyse de données et le Machine Learning.";
+        }
+        else {
+            reponse = "Je ne connais pas encore cette réponse. Essaie : IA, Python, Machine Learning, ChatGPT ou Robot.";
+        }
+
+        reponseIA.textContent = reponse;
     }
+
+    boutonIA.addEventListener("click", repondreIA);
+
+    questionIA.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            repondreIA();
+        }
+    });
+}
 
     // 3. BOUTON ME SALUER
     const saluerButton = document.getElementById("saluer");
@@ -343,6 +362,7 @@ if (darkMode) {
 
 
     
+   
     // 6. TEXTE ANIMÉ
     const texteMetier = document.getElementById("texte-metier");
 
@@ -367,6 +387,14 @@ if (darkMode) {
         }, 3000);
     }
 
-    // FIN DU MODE SOMBRE
+    // 7. BOUTON ME SALUER
+    const saluerButton = document.getElementById("saluer");
+
+    if (saluerButton) {
+        saluerButton.addEventListener("click", function () {
+            alert("Bienvenue sur mon portfolio ! Je suis Aboubacar Camara.");
+        });
+    }
+
     // FIN DE DOMContentLoaded
 });
