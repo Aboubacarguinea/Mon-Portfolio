@@ -32,40 +32,48 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // 3. MODE SOMBRE
-    const darkMode = document.getElementById("darkMode");
+    
+// 3. MODE SOMBRE
+const darkMode = document.getElementById("darkMode");
 
-    if (darkMode) {
-        const themeEnregistre = localStorage.getItem("portfolio-theme");
+if (darkMode) {
 
-        if (themeEnregistre === "dark") {
+    function actualiserBouton() {
+        darkMode.textContent =
+            document.body.classList.contains("mode-sombre")
+                ? "☀️ Mode clair"
+                : "🌙 Mode sombre";
+    }
+
+    try {
+        if (localStorage.getItem("portfolio-theme") === "dark") {
             document.body.classList.add("mode-sombre");
         }
+    } catch (erreur) {
+        console.log("Stockage du thème indisponible.");
+    }
 
-        function actualiserBouton() {
-            darkMode.textContent =
-                document.body.classList.contains("mode-sombre")
-                    ? "☀️ Mode clair"
-                    : "🌙 Mode sombre";
-        }
+    actualiserBouton();
 
-        actualiserBouton();
+    darkMode.addEventListener("click", function () {
 
-        darkMode.addEventListener("click", function () {
-            document.body.classList.toggle("mode-sombre");
+        document.body.classList.toggle("mode-sombre");
 
-            const sombre =
-                document.body.classList.contains("mode-sombre");
+        const sombre =
+            document.body.classList.contains("mode-sombre");
 
+        try {
             localStorage.setItem(
                 "portfolio-theme",
                 sombre ? "dark" : "light"
             );
+        } catch (erreur) {
+            console.log("Impossible d'enregistrer le thème.");
+        }
 
-            actualiserBouton();
-        });
-    }
-
+        actualiserBouton();
+    });
+}
 
     // 4. QUIZ SUR L'INTELLIGENCE ARTIFICIELLE
 
