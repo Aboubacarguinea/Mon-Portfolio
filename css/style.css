@@ -30,15 +30,10 @@ html {
     scroll-padding-top: 120px;
 }
 
-body {
-    background: var(--background);
-    color: var(--text);
-    line-height: 1.7;
-    transition: background 0.3s ease, color 0.3s ease;
-}
 
-
-/* 2. MODE SOMBRE */
+/* =================================
+   MODE SOMBRE - CORRECTION COMPLETE
+================================= */
 
 body.mode-sombre {
     --background: #121212;
@@ -46,73 +41,97 @@ body.mode-sombre {
     --text: #eeeeee;
     --heading: #90bfff;
     --shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+
+    background-color: #121212 !important;
+    color: #eeeeee !important;
 }
 
+/* En-tête et pied de page */
 body.mode-sombre header,
-body.mode-sombre section,
-body.mode-sombre .outils {
-    background: var(--surface);
-    color: var(--text);
+body.mode-sombre footer {
+    background-color: #1e1e1e !important;
+    color: #eeeeee !important;
 }
 
-body.mode-sombre h2,
-body.mode-sombre h3,
-body.mode-sombre section p,
-body.mode-sombre .contact p {
-    color: var(--text);
+/* Toutes les sections */
+body.mode-sombre section {
+    background-color: #121212 !important;
+    color: #eeeeee !important;
 }
 
-body.mode-sombre section h2 {
-    color: var(--heading);
-}
-
-body.mode-sombre nav a {
-    color: #ffffff;
-}
-
-body.mode-sombre .logo {
-    color: #69a8ff;
-}
-
-body.mode-sombre .skills span,
-body.mode-sombre .skill-card,
-body.mode-sombre .skill,
-body.mode-sombre .project-tag {
-    background: #293d58;
-    color: #ffffff;
-}
-
+/* Cartes et projets */
 body.mode-sombre .project,
 body.mode-sombre .project-card,
 body.mode-sombre .projet-card,
-body.mode-sombre .outil-item {
-    background: #1e1e1e;
+body.mode-sombre .skill-card,
+body.mode-sombre .skill,
+body.mode-sombre .outil-item,
+body.mode-sombre .card,
+body.mode-sombre .outils {
+    background-color: #1e1e1e !important;
+    color: #eeeeee !important;
+}
+
+/* Titres */
+body.mode-sombre h1,
+body.mode-sombre h2,
+body.mode-sombre h3,
+body.mode-sombre h4 {
+    color: #90bfff !important;
+}
+
+/* Textes */
+body.mode-sombre p,
+body.mode-sombre li,
+body.mode-sombre label,
+body.mode-sombre span {
     color: #eeeeee;
 }
 
-body.mode-sombre .project h3,
-body.mode-sombre .project-card h3,
-body.mode-sombre .projet-card h3,
-body.mode-sombre .outil-item h3 {
+/* Navigation */
+body.mode-sombre nav a {
+    color: #ffffff !important;
+}
+
+/* Logo */
+body.mode-sombre .logo {
+    color: #69a8ff !important;
+}
+
+/* Compétences et technologies */
+body.mode-sombre .skills span,
+body.mode-sombre .project-tag,
+body.mode-sombre .project-tags span,
+body.mode-sombre .projet-technologies span {
+    background-color: #293d58 !important;
+    color: #ffffff !important;
+}
+
+/* Liens */
+body.mode-sombre a {
     color: #90bfff;
 }
 
-body.mode-sombre .project-tags span,
-body.mode-sombre .projet-technologies span {
-    background: #293d58;
+/* Champs de formulaire */
+body.mode-sombre input,
+body.mode-sombre textarea,
+body.mode-sombre select {
+    background-color: #292929;
+    color: #ffffff;
+    border-color: #555555;
+}
+
+/* Quiz */
+body.mode-sombre .reponse {
+    background-color: #293d58;
+    color: #ffffff;
+    border-color: #526780;
+}
+
+/* Boutons */
+body.mode-sombre button {
     color: #ffffff;
 }
-
-body.mode-sombre #competences .progress-bar {
-    background: #3a4655;
-}
-
-body.mode-sombre #contact a[href^="mailto:"],
-body.mode-sombre .contact a[href^="mailto:"] {
-    background: #2878a5;
-    color: #ffffff;
-}
-
 
 /* 3. EN-TÊTE ET NAVIGATION */
 
