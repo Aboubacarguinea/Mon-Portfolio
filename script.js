@@ -5,6 +5,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const retourHaut = document.getElementById("retour-haut");
 
     if (retourHaut) {
+        retourHaut.style.display = "none";
+
         window.addEventListener("scroll", function () {
             retourHaut.style.display =
                 window.scrollY > 300 ? "block" : "none";
@@ -29,38 +31,91 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // 3. MODE SOMBRE
+    // 3. MODE SOMBRE ET MODE CLAIR
     const darkMode = document.getElementById("darkMode");
 
     if (darkMode) {
-        const themeEnregistre = localStorage.getItem("portfolio-theme");
 
-        if (themeEnregistre === "dark") {
-            document.body.classList.add("mode-sombre");
-            darkMode.textContent = "☀️ Mode clair";
-        } else {
-            document.body.classList.remove("mode-sombre");
-            darkMode.textContent = "🌙 Mode sombre";
+        let theme = "light";
+
+        try {
+            theme = localStorage.getItem("portfolio-theme") || "light";
+        } catch (error) {
+            console.warn("Stockage du thème indisponible.");
         }
 
+        document.body.classList.toggle(
+            "mode-sombre",
+            theme === "dark"
+        );
+
+        darkMode.textContent =
+            theme === "dark" ? "☀️ Mode clair" : "🌙 Mode sombre";
+
         darkMode.addEventListener("click", function () {
+
             document.body.classList.toggle("mode-sombre");
 
             const sombre =
                 document.body.classList.contains("mode-sombre");
 
-            if (sombre) {
-                darkMode.textContent = "☀️ Mode clair";
-                localStorage.setItem("portfolio-theme", "dark");
-            } else {
-                darkMode.textContent = "🌙 Mode sombre";
-                localStorage.setItem("portfolio-theme", "light");
+            darkMode.textContent =
+                sombre ? "☀️ Mode clair" : "🌙 Mode sombre";
+
+            try {
+                localStorage.setItem(
+                    "portfolio-theme",
+                    sombre ? "dark" : "light"
+                );
+            } catch (error) {
+                console.warn("Impossible d'enregistrer le thème.");
             }
         });
     }
 
 
-    // 4. QUIZ SUR L'INTELLIGENCE ARTIFICIELLE
+    // 4. HORLOGE
+    const horloge = document.getElementById("horloge");
+
+    if (horloge) {
+
+        function afficherHeure() {
+            const maintenant = new Date();
+
+            horloge.textContent =
+                maintenant.toLocaleTimeString("fr-FR");
+        }
+
+        afficherHeure();
+        setInterval(afficherHeure, 1000);
+    }
+
+
+    // 5. ANIMATION DES MÉTIERS
+    const texteMetier = document.getElementById("texte-metier");
+
+    if (texteMetier) {
+
+        const metiers = [
+            "Développement web",
+            "Intelligence artificielle",
+            "Technologies numériques",
+            "Développement informatique"
+        ];
+
+        let indexMetier = 0;
+
+        setInterval(function () {
+            indexMetier =
+                (indexMetier + 1) % metiers.length;
+
+            texteMetier.textContent = metiers[indexMetier];
+
+        }, 3000);
+    }
+
+
+    // 6. QUIZ SUR L'INTELLIGENCE ARTIFICIELLE
     const questions = [
         {
             question: "Que signifie IA ?",
@@ -117,7 +172,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const scoreElement = document.getElementById("score-final");
     const recommencerButton = document.getElementById("recommencer");
 
-    // Vérifier que le HTML du quiz existe
+
     if (
         questionElement &&
         reponsesElement &&
@@ -132,7 +187,6 @@ document.addEventListener("DOMContentLoaded", function () {
         let score = 0;
         let repondu = false;
 
-        // AFFICHER UNE QUESTION
         function afficherQuestion() {
 
             repondu = false;
@@ -143,16 +197,24 @@ document.addEventListener("DOMContentLoaded", function () {
                 "Question " + (numero + 1) + " : " + q.question;
 
             progressionElement.textContent =
-                "Question " + (numero + 1) + " sur " + questions.length;
+                "Question " + (numero + 1) +
+                " sur " + questions.length;
 
             resultatElement.textContent = "";
+            scoreElement.textContent = "";
+
             suivantButton.disabled = true;
+            suivantButton.hidden = false;
+
+            recommencerButton.hidden = true;
+
             reponsesElement.innerHTML = "";
 
             q.reponses.forEach(function (reponse, index) {
 
                 const bouton = document.createElement("button");
 
+                bouton.type = "button";
                 bouton.textContent = reponse;
                 bouton.className = "reponse";
 
@@ -170,6 +232,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     });
 
                     if (index === q.correcte) {
+
                         score++;
 
                         resultatElement.textContent =
@@ -178,6 +241,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         resultatElement.style.color = "green";
 
                     } else {
+
                         resultatElement.textContent =
                             "❌ Mauvaise réponse. La bonne réponse est : " +
                             q.reponses[q.correcte];
@@ -198,7 +262,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // PASSER À LA QUESTION SUIVANTE
+        // QUESTION SUIVANTE
         suivantButton.addEventListener("click", function () {
 
             if (!repondu) return;
@@ -211,18 +275,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
             } else {
 
-                questionElement.textContent = "🎓 Quiz terminé !";
+                questionElement.textContent =
+                    "🎓 Félicitations ! Quiz terminé.";
 
                 reponsesElement.innerHTML = "";
+
                 resultatElement.textContent = "";
 
                 progressionElement.textContent =
-                    "5 questions terminées";
+                    questions.length + " questions terminées";
 
                 scoreElement.textContent =
-                    "Votre score : " + score + " / 5";
+                    "🏆 Votre score : " + score +
+                    " / " + questions.length;
 
                 suivantButton.hidden = true;
+
                 recommencerButton.hidden = false;
             }
         });
@@ -234,17 +302,13 @@ document.addEventListener("DOMContentLoaded", function () {
             numero = 0;
             score = 0;
 
-            suivantButton.hidden = false;
-            recommencerButton.hidden = true;
-
-            scoreElement.textContent = "";
-
             afficherQuestion();
         });
 
 
-        // LANCER LE QUIZ
+        // LANCEMENT DU QUIZ
         recommencerButton.hidden = true;
+
         afficherQuestion();
     }
 
