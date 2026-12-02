@@ -80,34 +80,164 @@ function verifierIA(bouton, correct) {
 }
 
 
-// QUIZ INTELLIGENCE ARTIFICIELLE
+// QUIZ IA - 5 QUESTIONS
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const reponses = document.querySelectorAll("#reponses .reponse");
-    const resultat = document.getElementById("resultat-quiz");
+    const questions = [
+        {
+            question: "Que signifie IA ?",
+            reponses: [
+                "Internet automatique",
+                "Intelligence artificielle",
+                "Informatique avancée"
+            ],
+            correcte: 1
+        },
+        {
+            question: "Quel est le rôle de l'IA ?",
+            reponses: [
+                "Aider les machines à réaliser des tâches intelligentes",
+                "Uniquement jouer aux jeux",
+                "Remplacer Internet"
+            ],
+            correcte: 0
+        },
+        {
+            question: "Qu'est-ce que le Machine Learning ?",
+            reponses: [
+                "Un ordinateur portable",
+                "Une méthode permettant aux machines d'apprendre à partir des données",
+                "Un réseau social"
+            ],
+            correcte: 1
+        },
+        {
+            question: "Quel outil utilise l'IA pour générer du texte ?",
+            reponses: [
+                "ChatGPT",
+                "Une calculatrice simple",
+                "Un clavier"
+            ],
+            correcte: 0
+        },
+        {
+            question: "Dans quels domaines utilise-t-on l'IA ?",
+            reponses: [
+                "Seulement dans les jeux",
+                "Seulement dans les écoles",
+                "La médecine, l'éducation, le commerce et l'industrie"
+            ],
+            correcte: 2
+        }
+    ];
 
-    reponses.forEach(function (bouton) {
+    const questionElement = document.getElementById("question");
+    const reponsesElement = document.getElementById("reponses");
+    const resultatElement = document.getElementById("resultat-quiz");
+    const progressionElement = document.getElementById("progression");
+    const suivantButton = document.getElementById("suivant");
+    const scoreElement = document.getElementById("score-final");
+    const recommencerButton = document.getElementById("recommencer");
 
-        bouton.addEventListener("click", function () {
+    if (!questionElement || !reponsesElement) return;
 
-            const correct = this.dataset.correct === "true";
+    let numero = 0;
+    let score = 0;
+    let repondu = false;
 
-            reponses.forEach(function (b) {
-                b.disabled = true;
+    function afficherQuestion() {
+
+        repondu = false;
+
+        const q = questions[numero];
+
+        questionElement.textContent =
+            "Question " + (numero + 1) + " : " + q.question;
+
+        progressionElement.textContent =
+            "Question " + (numero + 1) + " sur 5";
+
+        resultatElement.textContent = "";
+        suivantButton.disabled = true;
+        reponsesElement.innerHTML = "";
+
+        q.reponses.forEach(function (reponse, index) {
+
+            const bouton = document.createElement("button");
+
+            bouton.textContent = reponse;
+            bouton.className = "reponse";
+
+            bouton.addEventListener("click", function () {
+
+                if (repondu) return;
+
+                repondu = true;
+
+                const boutons = reponsesElement.querySelectorAll("button");
+
+                boutons.forEach(b => b.disabled = true);
+
+                if (index === q.correcte) {
+                    score++;
+                    resultatElement.textContent = "🎉 Bravo ! Bonne réponse.";
+                    resultatElement.style.color = "green";
+                } else {
+                    resultatElement.textContent =
+                        "❌ Mauvaise réponse. La bonne réponse est : " +
+                        q.reponses[q.correcte];
+                    resultatElement.style.color = "red";
+                }
+
+                suivantButton.disabled = false;
             });
 
-            if (correct) {
-                resultat.textContent = "🎉 Bravo ! Bonne réponse.";
-                resultat.style.color = "green";
-            } else {
-                resultat.textContent =
-                    "❌ Mauvaise réponse. La bonne réponse est Intelligence artificielle.";
-                resultat.style.color = "red";
-            }
-
+            reponsesElement.appendChild(bouton);
         });
 
+        suivantButton.textContent =
+            numero === questions.length - 1
+                ? "Voir mon résultat"
+                : "Question suivante →";
+    }
+
+    suivantButton.addEventListener("click", function () {
+
+        if (!repondu) return;
+
+        numero++;
+
+        if (numero < questions.length) {
+            afficherQuestion();
+        } else {
+            questionElement.textContent = "🎓 Quiz terminé !";
+            reponsesElement.innerHTML = "";
+            resultatElement.textContent = "";
+            progressionElement.textContent = "5 questions terminées";
+
+            scoreElement.textContent =
+                "Votre score : " + score + " / 5";
+
+            suivantButton.hidden = true;
+            recommencerButton.hidden = false;
+        }
     });
+
+    recommencerButton.addEventListener("click", function () {
+
+        numero = 0;
+        score = 0;
+
+        suivantButton.hidden = false;
+        recommencerButton.hidden = true;
+        scoreElement.textContent = "";
+
+        afficherQuestion();
+    });
+
+    afficherQuestion();
+
+});
 
 });
