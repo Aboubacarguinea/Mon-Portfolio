@@ -1,83 +1,84 @@
 
+document.addEventListener("DOMContentLoaded", function () {
 
+    // 1. ASSISTANT IA INTERACTIF
 
-// 2. ASSISTANT IA INTERACTIF
-const questionIA = document.getElementById("question-ia");
-const boutonIA = document.getElementById("bouton-ia");
-const reponseIA = document.getElementById("reponse-ia");
+    const questionIA = document.getElementById("question-ia");
+    const boutonIA = document.getElementById("bouton-ia");
+    const reponseIA = document.getElementById("reponse-ia");
 
-if (questionIA && boutonIA && reponseIA) {
+    if (questionIA && boutonIA && reponseIA) {
 
-    function repondreIA() {
+        function repondreIA() {
 
-        const question = questionIA.value.toLowerCase().trim();
+            const question = questionIA.value.toLowerCase().trim();
 
-        if (question === "") {
-            reponseIA.textContent = "Écris d'abord une question !";
-            return;
+            if (question === "") {
+                reponseIA.textContent = "Écris d'abord une question !";
+                return;
+            }
+
+            let reponse = "";
+
+            if (question.includes("arabe") && question.includes("bonjour")) {
+                reponse = "En arabe, bonjour se dit : مرحباً (Marhaban). 👋";
+            }
+            else if (question.includes("arabe") && question.includes("merci")) {
+                reponse = "En arabe, merci se dit : شكراً (Shukran). 😊";
+            }
+            else if (
+                question.includes("arabe") &&
+                (question.includes("ça va") || question.includes("ca va"))
+            ) {
+                reponse = "En arabe, on dit : كيف حالك؟\nPrononciation : Kayfa haluka ?\nTraduction : Comment vas-tu ?";
+            }
+            else if (question.includes("bonjour") || question.includes("salut")) {
+                reponse = "Bonjour ! 👋 Bienvenue dans mon assistant IA.";
+            }
+            else if (
+                question.includes("intelligence artificielle") ||
+                question === "ia" ||
+                question.includes(" ia ")
+            ) {
+                reponse = "L'intelligence artificielle permet aux machines de réaliser des tâches nécessitant normalement l'intelligence humaine.";
+            }
+            else if (question.includes("machine learning")) {
+                reponse = "Le Machine Learning permet aux machines d'apprendre à partir des données.";
+            }
+            else if (question.includes("python")) {
+                reponse = "Python est un langage de programmation très utilisé dans l'intelligence artificielle.";
+            }
+            else if (question.includes("chatgpt")) {
+                reponse = "ChatGPT est un outil d'intelligence artificielle capable de comprendre des questions et de générer des réponses.";
+            }
+            else if (question.includes("robot")) {
+                reponse = "Un robot est une machine programmable qui peut effectuer différentes tâches automatiquement.";
+            }
+            else if (question.includes("merci")) {
+                reponse = "Avec plaisir ! 😊 Continue à apprendre l'intelligence artificielle.";
+            }
+            else if (question.includes("apprendre")) {
+                reponse = "Commence par apprendre Python, puis découvre l'analyse de données et le Machine Learning.";
+            }
+            else {
+                reponse = "Je ne connais pas encore cette réponse. Essaie : IA, Python, Machine Learning, ChatGPT ou Robot.";
+            }
+
+            reponseIA.textContent = reponse;
         }
 
-        let reponse = "";
+        boutonIA.addEventListener("click", repondreIA);
 
-        if (question.includes("arabe") && question.includes("bonjour")) {
-            reponse = "En arabe, bonjour se dit : مرحباً (Marhaban). 👋";
-        }
-        else if (question.includes("arabe") && question.includes("merci")) {
-            reponse = "En arabe, merci se dit : شكراً (Shukran). 😊";
-        }
-        else if (
-            question.includes("arabe") &&
-            (question.includes("ça va") || question.includes("ca va"))
-        ) {
-            reponse = `
-En arabe, on dit : كيف حالك؟
-
-Prononciation : Kayfa haluka ?
-
-Traduction : Comment vas-tu ?
-            `;
-        }
-        else if (question.includes("bonjour") || question.includes("salut")) {
-            reponse = "Bonjour ! 👋 Bienvenue dans mon assistant IA.";
-        }
-        else if (question.includes("intelligence artificielle") || question === "ia" || question.includes(" ia ")) {
-            reponse = "L'intelligence artificielle permet aux machines de réaliser des tâches nécessitant normalement l'intelligence humaine.";
-        }
-        else if (question.includes("machine learning")) {
-            reponse = "Le Machine Learning permet aux machines d'apprendre à partir des données.";
-        }
-        else if (question.includes("python")) {
-            reponse = "Python est un langage de programmation très utilisé dans l'intelligence artificielle.";
-        }
-        else if (question.includes("chatgpt")) {
-            reponse = "ChatGPT est un outil d'intelligence artificielle capable de comprendre des questions et de générer des réponses.";
-        }
-        else if (question.includes("robot")) {
-            reponse = "Un robot est une machine programmable qui peut effectuer différentes tâches automatiquement.";
-        }
-        else if (question.includes("merci")) {
-            reponse = "Avec plaisir ! 😊 Continue à apprendre l'intelligence artificielle.";
-        }
-        else if (question.includes("apprendre")) {
-            reponse = "Commence par apprendre Python, puis découvre l'analyse de données et le Machine Learning.";
-        }
-        else {
-            reponse = "Je ne connais pas encore cette réponse. Essaie : IA, Python, Machine Learning, ChatGPT ou Robot.";
-        }
-
-        reponseIA.textContent = reponse;
+        questionIA.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                repondreIA();
+            }
+        });
     }
 
-    boutonIA.addEventListener("click", repondreIA);
 
-    questionIA.addEventListener("keydown", function(event) {
-        if (event.key === "Enter") {
-            repondreIA();
-        }
-    });
-}
+    // 2. BOUTON ME SALUER
 
-    // 3. BOUTON ME SALUER
     const saluerButton = document.getElementById("saluer");
 
     if (saluerButton) {
@@ -85,48 +86,51 @@ Traduction : Comment vas-tu ?
             alert("Bienvenue sur mon portfolio ! Je suis Aboubacar Camara.");
         });
     }
-  
-// 3. MODE SOMBRE
-const darkMode = document.getElementById("darkMode");
 
-if (darkMode) {
 
-    function actualiserBouton() {
-        darkMode.textContent =
-            document.body.classList.contains("mode-sombre")
-                ? "☀️ Mode clair"
-                : "🌙 Mode sombre";
-    }
+    // 3. MODE SOMBRE
 
-    try {
-        if (localStorage.getItem("portfolio-theme") === "dark") {
-            document.body.classList.add("mode-sombre");
+    const darkMode = document.getElementById("darkMode");
+
+    if (darkMode) {
+
+        function actualiserBouton() {
+            darkMode.textContent =
+                document.body.classList.contains("mode-sombre")
+                    ? "☀️ Mode clair"
+                    : "🌙 Mode sombre";
         }
-    } catch (erreur) {
-        console.log("Stockage du thème indisponible.");
-    }
-
-    actualiserBouton();
-
-    darkMode.addEventListener("click", function () {
-
-        document.body.classList.toggle("mode-sombre");
-
-        const sombre =
-            document.body.classList.contains("mode-sombre");
 
         try {
-            localStorage.setItem(
-                "portfolio-theme",
-                sombre ? "dark" : "light"
-            );
+            if (localStorage.getItem("portfolio-theme") === "dark") {
+                document.body.classList.add("mode-sombre");
+            }
         } catch (erreur) {
-            console.log("Impossible d'enregistrer le thème.");
+            console.log("Stockage du thème indisponible.");
         }
 
         actualiserBouton();
-    });
-}
+
+        darkMode.addEventListener("click", function () {
+
+            document.body.classList.toggle("mode-sombre");
+
+            const sombre =
+                document.body.classList.contains("mode-sombre");
+
+            try {
+                localStorage.setItem(
+                    "portfolio-theme",
+                    sombre ? "dark" : "light"
+                );
+            } catch (erreur) {
+                console.log("Impossible d'enregistrer le thème.");
+            }
+
+            actualiserBouton();
+        });
+    }
+
 
     // 4. QUIZ SUR L'INTELLIGENCE ARTIFICIELLE
 
@@ -200,7 +204,6 @@ if (darkMode) {
         let score = 0;
         let repondu = false;
 
-        // AFFICHER UNE QUESTION
         function afficherQuestion() {
 
             repondu = false;
@@ -275,6 +278,7 @@ if (darkMode) {
 
 
         // QUESTION SUIVANTE
+
         suivantButton.addEventListener("click", function () {
 
             if (!repondu) return;
@@ -305,6 +309,7 @@ if (darkMode) {
 
 
         // RECOMMENCER LE QUIZ
+
         recommencerButton.addEventListener("click", function () {
 
             numero = 0;
@@ -315,6 +320,7 @@ if (darkMode) {
 
 
         // LANCER LE QUIZ
+
         recommencerButton.hidden = true;
 
         afficherQuestion();
@@ -322,11 +328,13 @@ if (darkMode) {
 
 
     // 5. HORLOGE
+
     const horloge = document.getElementById("horloge");
 
     if (horloge) {
 
         function actualiserHorloge() {
+
             const maintenant = new Date();
 
             horloge.textContent =
@@ -334,13 +342,13 @@ if (darkMode) {
         }
 
         actualiserHorloge();
+
         setInterval(actualiserHorloge, 1000);
     }
 
 
-    
-   
     // 6. TEXTE ANIMÉ
+
     const texteMetier = document.getElementById("texte-metier");
 
     if (texteMetier) {
@@ -364,14 +372,5 @@ if (darkMode) {
         }, 3000);
     }
 
-    // 7. BOUTON ME SALUER
-    const saluerButton = document.getElementById("saluer");
-
-    if (saluerButton) {
-        saluerButton.addEventListener("click", function () {
-            alert("Bienvenue sur mon portfolio ! Je suis Aboubacar Camara.");
-        });
-    }
-
-    // FIN DE DOMContentLoaded
 });
+// FIN DU SCRIPT
