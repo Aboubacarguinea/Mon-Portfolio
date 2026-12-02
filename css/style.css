@@ -1372,3 +1372,105 @@ body.mode-sombre a {
         font-size: 25px;
     }
 }
+
+
+/* DESIGN PROFESSIONNEL DU QUIZ IA */
+
+.quiz-ia {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 35px 25px;
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.quiz-ia h2 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+#quiz-container {
+    margin-top: 25px;
+}
+
+#question {
+    font-size: 21px;
+    margin-bottom: 25px;
+    color: var(--heading);
+}
+
+#reponses {
+    display: grid;
+    gap: 15px;
+}
+
+#reponses .reponse {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+#reponses .reponse:hover:not(:disabled) {
+    background: var(--primary);
+    color: white;
+}
+
+#reponses .reponse:disabled {
+    cursor: not-allowed;
+    opacity: 0.85;
+}
+
+#resultat-quiz {
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+#progression {
+    margin: 20px 0;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+#suivant,
+#recommencer {
+    padding: 13px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#suivant:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#score-final {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--primary);
+    margin: 25px 0;
+}
+
+@media (max-width: 600px) {
+    .quiz-ia {
+        margin: 25px 10px;
+        padding: 25px 15px;
+    }
+
+    #question {
+        font-size: 18px;
+    }
+}
