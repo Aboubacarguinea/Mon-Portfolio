@@ -250,7 +250,19 @@ if (questionIA && boutonIA && reponseIA) {
             reponse = "Je ne connais pas encore cette réponse. 🤔 Essaie une question sur l'IA, Python, HTML, CSS, JavaScript, ChatGPT, la cybersécurité ou les langues.";
         }
 
-        reponseIA.textContent = reponse;
+       reponseIA.textContent = reponse;
+
+// Ajouter la question et la réponse à l'historique
+const historiqueIA = document.getElementById("historique-ia");
+
+if (historiqueIA) {
+    const message = document.createElement("p");
+
+    message.textContent = "Question : " + question +
+        " | Réponse : " + reponse;
+
+    historiqueIA.appendChild(message);
+}
     }
 
     boutonIA.addEventListener("click", repondreIA);
