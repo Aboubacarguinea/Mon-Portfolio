@@ -364,7 +364,16 @@ if (historiqueIA) {
         });
     }
 
+// EFFACER L'HISTORIQUE
 
+const boutonEffacer = document.getElementById("effacer-historique");
+const historiqueIA = document.getElementById("historique-ia");
+
+if (boutonEffacer && historiqueIA) {
+    boutonEffacer.addEventListener("click", function () {
+        historiqueIA.innerHTML = "<p>Aucune conversation pour le moment.</p>";
+    });
+}
     // 4. QUIZ SUR L'INTELLIGENCE ARTIFICIELLE
 
     const questions = [
@@ -601,13 +610,3 @@ afficherQuestion();
     }
 
 });
-// EFFACER L'HISTORIQUE
-
-const boutonEffacer = document.getElementById("effacer-historique");
-const historiqueIA = document.getElementById("historique-ia");
-
-if (boutonEffacer && historiqueIA) {
-    boutonEffacer.addEventListener("click", function () {
-        historiqueIA.innerHTML = "<p>Aucune conversation pour le moment.</p>";
-    });
-}
