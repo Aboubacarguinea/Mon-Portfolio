@@ -33,6 +33,18 @@ if (retourHaut) {
 const questionIA = document.getElementById("question-ia");
 const boutonIA = document.getElementById("bouton-ia");
 const reponseIA = document.getElementById("reponse-ia");
+    
+    // RESTAURER L'HISTORIQUE
+
+const historiqueSauvegarde =
+    localStorage.getItem("historiqueIA");
+
+const historiqueElement =
+    document.getElementById("historique-ia");
+
+if (historiqueSauvegarde && historiqueElement) {
+    historiqueElement.innerHTML = historiqueSauvegarde;
+}
 
 if (questionIA && boutonIA && reponseIA) {
 
@@ -297,6 +309,12 @@ if (historiqueIA) {
         " | Réponse : " + reponse;
 
     historiqueIA.appendChild(message);
+    // SAUVEGARDER L'HISTORIQUE
+
+localStorage.setItem(
+    "historiqueIA",
+    historiqueIA.innerHTML
+);
 }
     }
 
@@ -372,6 +390,8 @@ const historiqueIA = document.getElementById("historique-ia");
 if (boutonEffacer && historiqueIA) {
     boutonEffacer.addEventListener("click", function () {
         historiqueIA.innerHTML = "<p>Aucune conversation pour le moment.</p>";
+
+localStorage.removeItem("historiqueIA");
     });
 }
     // 4. QUIZ SUR L'INTELLIGENCE ARTIFICIELLE
