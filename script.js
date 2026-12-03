@@ -47,9 +47,48 @@ if (questionIA && boutonIA && reponseIA) {
 
         let reponse = "";
 
+       
+        // TRADUCTIONS : PRIORITÉ AUX DEMANDES DE LANGUE
+
+        if (question.includes("arabe") && question.includes("bonjour")) {
+            reponse = "Bonjour en arabe : مرحباً (Marhaban). 👋";
+        }
+
+        else if (question.includes("arabe") && question.includes("merci")) {
+            reponse = "Merci en arabe : شكراً (Shukran). 😊";
+        }
+
+        else if (question.includes("arabe") && question.includes("au revoir")) {
+            reponse = "Au revoir en arabe : مع السلامة (Ma'a salama).";
+        }
+
+        else if (question.includes("chinois") && question.includes("bonjour")) {
+            reponse = "Bonjour en chinois : 你好 (Nǐ hǎo). 🇨🇳";
+        }
+
+        else if (question.includes("chinois") && question.includes("merci")) {
+            reponse = "Merci en chinois : 谢谢 (Xièxie).";
+        }
+
+        else if (question.includes("chinois") && question.includes("au revoir")) {
+            reponse = "Au revoir en chinois : 再见 (Zàijiàn).";
+        }
+
+        else if (question.includes("anglais") && question.includes("bonjour")) {
+            reponse = "Bonjour en anglais : Hello ! 👋";
+        }
+
+        else if (question.includes("anglais") && question.includes("merci")) {
+            reponse = "Merci en anglais : Thank you !";
+        }
+
+        else if (question.includes("anglais") && question.includes("au revoir")) {
+            reponse = "Au revoir en anglais : Goodbye !";
+        }
+
         // SALUTATIONS ET CONVERSATIONS
 
-        if (
+        else if (
             question.includes("bonjour") ||
             question.includes("salut") ||
             question.includes("bonsoir")
@@ -66,11 +105,7 @@ if (questionIA && boutonIA && reponseIA) {
         }
 
         else if (question.includes("qui es-tu") || question.includes("ton nom")) {
-            reponse = "Je suis un assistant intelligent créé pour répondre aux questions sur l'informatique, les langues et les nouvelles technologies. 🤖";
-        }
-
-        else if (question.includes("que peux-tu faire") || question.includes("tes capacités")) {
-            reponse = "Je peux t'aider avec l'informatique, l'intelligence artificielle, les traductions, l'apprentissage des langues et la culture générale.";
+            reponse = "Je suis l'assistant intelligent du portfolio d'Aboubacar Camara. 🤖";
         }
 
         else if (question.includes("merci")) {
