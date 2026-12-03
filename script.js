@@ -1,40 +1,32 @@
+
 document.addEventListener("DOMContentLoaded", function () {
+    
+// 1. BOUTON RETOUR EN HAUT
 
-    // 1. BOUTON RETOUR EN HAUT
+const retourHaut = document.getElementById("retour-haut");
 
-    const retourHaut = document.getElementById("retour-haut");
+if (retourHaut) {
 
-    if (retourHaut) {
+    function afficherRetourHaut() {
 
-        function afficherRetourHaut() {
+        retourHaut.style.display =
+            window.scrollY > 300 ? "block" : "none";
 
-            retourHaut.style.display =
-                window.scrollY > 300 ? "block" : "none";
-
-        }
-
-        window.addEventListener("scroll", afficherRetourHaut);
-
-        retourHaut.addEventListener("click", function () {
-
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-
-        });
-
-        afficherRetourHaut();
     }
 
-    // Les autres fonctionnalités restent ici :
-    // 2. Me saluer
-    // 3. Mode sombre
-    // 4. Quiz IA
-    // 5. Horloge
-    // 6. Texte animé
+    window.addEventListener("scroll", afficherRetourHaut);
 
-});
+    retourHaut.addEventListener("click", function () {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+    afficherRetourHaut();
+}
     // 1. ASSISTANT IA INTERACTIF
 
     const questionIA = document.getElementById("question-ia");
